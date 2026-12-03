@@ -2,6 +2,12 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Dòng tiêu đề viết đúng dạng `## số bản · ngày · tên ngắn`: trang hướng dẫn và `cap-nhat.py` đọc từ đây.
 
+## 1.6 · 03/12/2026 · Video người thật + minh họa
+- Chuẩn mới cho video có người nói trước camera: xen kẽ người toàn khung, người một bên + hình một bên, minh họa toàn khung; chuyển cảnh liền mạch, không giật.
+- Minh họa dùng một bộ Icons8 cùng phong cách (mặc định Notion Line Art, bản miễn phí không đóng dấu).
+- Công cụ `snap_cuts.py`: cắt đoạn thừa đúng khoảng lặng, không còn rơi chữ, có kiểm lại bằng nhận dạng giọng.
+- Thêm mã dựng mẫu `nguoi-that-v3` và hướng dẫn học video mẫu từng khung.
+
 ## 1.5 · 26/11/2026 · Tự cài phần còn thiếu
 - Đầu mỗi phiên làm video, skill kiểm tra máy và tự cài thư viện Python còn thiếu, trong đó có giọng đọc AI `edge-tts`.
 - Thiếu Python, Node hoặc FFmpeg thì Claude hỏi một lần rồi cài giúp, không cần quyền admin.

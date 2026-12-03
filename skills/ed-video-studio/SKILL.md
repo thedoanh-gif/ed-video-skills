@@ -5,7 +5,7 @@ description: 'Làm video motion graphic chuẩn TH trên HyperFrames từ input 
 
 # ED_Video Studio
 
-Skill điều phối (v1.5). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 3 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
+Skill điều phối (v1.6). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 3 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
 
 ## Khi bắt đầu: người dùng chọn phong cách và font
 Áp dụng cho mọi video **chưa có Series Kit đã chốt**. Làm trước khi viết brief và kịch bản.
@@ -100,6 +100,14 @@ Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123
 - **Tự sửa có giới hạn**: cổng QC hoặc review báo lỗi thì tự sửa tối đa **2 vòng**. Sau 2 vòng vẫn còn lỗi thì dừng, báo người dùng lỗi gì, ở đâu, đề xuất cách xử lý.
 - **Làm tiếp dự án cũ**: đọc `PROGRESS.md` trước, rồi các file trong thư mục dự án. Giữ nguyên những quyết định đã duyệt.
 
+## Video người thật + minh họa (file quay có người nói)
+Chuẩn đã được duyệt ở bản 1.6, chi tiết trong `ed-video-illustrate/references/nguoi-that-va-minh-hoa.md`:
+- **Cắt đoạn thừa bằng `scripts/snap_cuts.py`**: dời điểm cắt vào khoảng lặng thật rồi kiểm lại bằng nhận dạng giọng (`--verify`). Không cắt theo mốc từ của nhận dạng giọng (lệch 0,2–0,4 giây, hay cắt vào giữa từ). Câu nói liền không có chỗ lặng thì giữ cả câu.
+- **Xen kẽ 3 kiểu khung** theo đoạn lớn: người toàn khung (thẻ nhỏ hai bên) · người một bên (khung bo góc ~688×752, đổi bên) + hình một bên · minh họa toàn khung với bản đồ hành trình ở chân khung. Đổi kiểu bằng cách co giãn khung người, không cắt cứng.
+- **Hình**: một bộ Icons8 duy nhất (mặc định Notion Line Art); thẻ, nhãn, lịch, sơ đồ vẽ bằng HTML/SVG cùng nét.
+- **Mã mẫu**: `assets/engines/nguoi-that-v3/` (đọc README trong đó).
+- Dựng thử 40–45 giây có đủ 3 kiểu khung rồi mới làm cả video; gửi bản xem đã nén + SRT + ghi chú mục lục theo phút:giây.
+
 ## Xem trước bằng HyperFrames Studio
 `<hf> preview <du-an>/hf` mở Studio (cổng mặc định 3002): phát cả video, kéo timeline, nghe âm thanh đã trộn.
 - Ứng dụng Claude có khung trình duyệt: khai báo trong `.claude/launch.json` rồi mở bằng công cụ preview. Trên Windows dùng `"runtimeExecutable": "npx.cmd"`, `"runtimeArgs": ["-y", "hyperframes@0.9.84", "preview", "<đường dẫn tuyệt đối tới hf>", "--port=3002", "--no-open", "--foreground"]`. Công cụ báo không thấy `launch.json` thì tạo file ở đúng thư mục nó nêu.
@@ -137,3 +145,5 @@ Khi người dùng chỉ cần phụ đề, ví dụ "chuyển file ghi âm này
 - `scripts/join_chapters.py`: ghép các chương không cần encode lại, thay audio
 - `scripts/qc_probe.py`: kiểm tra kỹ thuật theo kênh phát (LMS, Zalo, Teams…)
 - `scripts/doctor.py`: kiểm tra môi trường và phiên bản ghim, chỉ đưa cách sửa không cần quyền admin
+- `scripts/snap_cuts.py`: cắt đoạn thừa trong file quay tại khoảng lặng thật, không rơi chữ, có kiểm lại bằng nhận dạng giọng
+- `assets/engines/nguoi-that-v3/`: mã dựng mẫu video người thật + minh họa (3 kiểu khung, bản đồ hành trình, chuyển động liền mạch)
