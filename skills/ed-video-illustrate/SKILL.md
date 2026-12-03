@@ -12,12 +12,14 @@ description: Thiết kế bộ hình minh họa và chuyển động cho từng 
 ## Đọc trước
 - `references/scene-vocabulary.md`: danh mục phần tử, mẫu bố cục, mẫu "ý → cảnh" cho kỹ năng mềm.
 - `references/dsl.md`: cách mô tả cảnh (JSON/Python) cho khối `th-canvas` và cách neo giờ vào theo từng từ trong lời đọc.
-- Bắt buộc **xem lại video mẫu** (trích `fps=1/2,tile=4x5`) trước khi thiết kế, và xem lại khi review.
+- Bắt buộc **xem lại video mẫu** (trích `fps=1/2,tile=4x5`) trước khi thiết kế, và xem lại khi review. Muốn học **chuyển động** thì phải xem 5–8 khung/giây ở các chỗ chuyển cảnh; ảnh tĩnh rải rác chỉ cho thấy bố cục.
+- **Video người thật + minh họa** (người nói trước camera): đọc `references/nguoi-that-va-minh-hoa.md` (chuẩn đã duyệt: 3 kiểu khung xen kẽ, chuyển động liền mạch, bộ Icons8 Notion Line Art, cắt tiếng không rơi chữ) và dùng mã mẫu `ed-video-studio/assets/engines/nguoi-that-v3/`.
 
 ## Nguyên tắc ưu tiên (người dùng đã chốt)
 - **Nội dung hiện ra là chính, nhân vật là phụ.** Làm cảnh bằng box chữ, khung chat, bong bóng, thẻ so sánh, số đếm, thanh, dấu khoanh/gạch, con trỏ. Nhân vật chỉ làm điểm nhấn nhỏ khi thật sự cần; không đầu tư tạo bộ nhân vật riêng (tốn thời gian, ít giá trị).
 - **Không vẽ bộ phận cơ thể bằng code** (tai, mắt...): trông xấu. Dùng biểu tượng sạch (tai nghe, mục tiêu, micro) hoặc chữ.
-- Nếu cần nhân vật, dùng ảnh minh họa có sẵn do người dùng cung cấp (cắt theo tư thế, đổi tư thế theo lời, kind `pose`), không dùng nhân vật vẽ bằng code.
+- Nếu cần nhân vật, dùng ảnh minh họa có sẵn do người dùng cung cấp (cắt theo tư thế, đổi tư thế theo lời, kind `pose`), hoặc **một bộ minh họa Icons8 cùng phong cách** cho cả video (mặc định: Notion Line Art, PNG standard miễn phí, không đóng dấu); không dùng nhân vật vẽ bằng code.
+- **Chuyển động tiết chế**: vào bằng mờ + trượt nhẹ, thoát êm, không cắt cảnh; không `bounce`/`elastic`/rung/nhún lặp (người dùng chê "giật").
 
 ## Hai cổng bắt buộc (đọc `references/brief-and-motion-templates.md`)
 - **Cổng A, Brief minh họa cho TỪNG nhịp ý**: ẩn dụ hình, nhân vật + tư thế + biểu cảm, đạo cụ và nghĩa của chúng, chữ nguyên văn. Hình phải được đầu tư riêng cho nội dung từng phần nhưng cùng một bộ phong cách; ưu tiên bộ minh họa có sẵn/hình do người dùng cung cấp, vẽ bằng code chỉ cho đạo cụ đơn giản.
