@@ -16,7 +16,7 @@ Dạng DESIGN.md để /hyperframes-creative đọc. Các giá trị dưới đ�
 | `--accent-text` | `#9D6F1D` | Từ khóa dạng chữ trên nền sáng (đủ tương phản) |
 | `--card` | `#FFFFFF` | Thẻ, cửa sổ |
 | `--accent-on-dark` | `#E2C27D` | Chữ nhấn trên nền tối (khung `key-message`) |
-Quy tắc: mỗi khung tối đa **1 màu nhấn chính** (vàng hoặc xanh) cộng với màu mực. Không dùng xanh hoặc vàng bão hòa cao. Series chọn phong cách khác (P1–P4, P6) thì `theme.css` của phong cách ghi đè các token này (`assets/styles/`); bảng màu riêng thì thay token, giữ nguyên tên.
+Quy tắc: mỗi khung tối đa **1 màu nhấn chính** (vàng hoặc xanh) cộng với màu mực. Không dùng xanh hoặc vàng bão hòa cao. Series chọn phong cách khác (P1–P4, P6, P7) thì `theme.css` của phong cách ghi đè các token này (`assets/styles/`); bảng màu riêng thì thay token, giữ nguyên tên.
 
 ## Typography
 - Font: **DINRoundOT**, 8 file có sẵn trong `fonts/` của kit: Light, Regular, Medium, Bold (+ Italic của từng loại). Chép vào `hf/assets/fonts/` và khai báo `@font-face` (font-family `DINRoundOT`, weight 300/400/500/700). **Không có bản Black**: chữ display dùng Bold.

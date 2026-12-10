@@ -13,7 +13,7 @@ Mục tiêu: trong **một lượt hỏi** (tối đa hai nếu là series mới
 
 **Lượt 1: định dạng & phong cách** (chỉ hỏi khi là video lẻ hoặc series mới)
 1. **Series**: thuộc series nào (liệt kê các thư mục trong `03_series-kits/`), hay là video lẻ / series mới?
-2. **Phong cách hình**: gửi ảnh `assets/styles/preview/chon-phong-cach.jpg`, người dùng trả lời **một mã**: TH BlueGold (mặc định) / P1 Năng lượng / P2 Tươi mát / P3 Nắng sớm / P4 Kẹo ngọt / P5 Dark Studio / P6 Nhiều màu. Cũng nhận: theo video mẫu, kit khác trong `03_series-kits/`, hoặc mã màu riêng (`assets/palettes.md`). Muốn xem kỹ một phong cách thì gửi `preview/bang-<phong-cach>.jpg`.
+2. **Phong cách hình**: gửi ảnh `assets/styles/preview/chon-phong-cach.jpg`, người dùng trả lời **một mã**: TH BlueGold (mặc định) / P1 Năng lượng / P2 Tươi mát / P3 Nắng sớm / P4 Kẹo ngọt / P5 Dark Studio / P6 Nhiều màu / P7 TH Pure. Cũng nhận: theo video mẫu, kit khác trong `03_series-kits/`, hoặc mã màu riêng (`assets/palettes.md`). Muốn xem kỹ một phong cách thì gửi `preview/bang-<phong-cach>.jpg`.
 2b. **Font chữ**: gửi ảnh `assets/styles/preview/chon-font.jpg`, người dùng trả lời **một mã** F1–F8. Đề xuất theo `fonts_hint` của phong cách (`assets/styles/styles.json`). Video phát ra ngoài công ty thì không đề xuất F1.
 2c. **Hình chính**
    A. Người thật diễn hoặc nói trước camera (có file quay) → face-cam + minh họa
@@ -47,7 +47,7 @@ Gợi ý: gom câu 2–7 thành **một tin nhắn** dạng chọn đáp án, k�
 - **Chất lượng nguồn**: video quay mờ hoặc tối, âm thanh ồn, ảnh độ phân giải thấp → báo ngay, đề xuất cách xử lý.
 - **Giọng**: ElevenLabs thì kiểm tra Series Kit đã có voice ID chưa. Giọng AI thì kiểm tra máy có `edge-tts` và có mạng; không có thì đề xuất Piper hoặc ElevenLabs. Chạy thử 1 câu cho người dùng nghe trước khi tạo cả video.
 - **Series mới**: lựa chọn ở câu 2–6 sẽ thành Series Kit mới (chép `th-default` rồi áp phong cách, font, voice profile, nhạc). Xem `series-kit-spec.md`.
-- **Phong cách và khổ**: P1–P4, P6 mới kiểm khổ 16:9. Chọn khổ dọc thì nói rõ phải dựng và kiểm lại bố cục.
+- **Phong cách và khổ**: P1–P4, P6, P7 mới kiểm khổ 16:9. Chọn khổ dọc thì nói rõ phải dựng và kiểm lại bố cục.
 - **Thông tin nhạy cảm** (lương, dữ liệu cá nhân, số liệu nội bộ chưa công bố): hỏi xác nhận được phép đưa vào video.
 
 ## 4. Ghi brief, chuyển thẳng sang kịch bản

@@ -24,7 +24,7 @@ Biến brief và tài liệu nguồn thành **kịch bản 2 cột** (lời / ý
 6. **Gửi duyệt (một lần cho cả brief và kịch bản)**. Tin nhắn gửi người dùng có 2 phần:
    - **Brief 5 dòng**: thông điệp chính · người xem · thời lượng + số từ · giọng đọc · kênh phát. Cộng các giả định agent tự quyết (nếu có), mỗi giả định một dòng.
    - **Kịch bản tóm tắt**: hook (1 câu), menu các phần, câu kêu gọi cuối, các chỗ `[CẦN XÁC NHẬN]`, và đường dẫn tới `script.md`.
-   Hỏi: "Brief và kịch bản này đã đúng ý chưa? Muốn sửa ý, giọng văn hay độ dài?" Đây là điểm duyệt 1/3 của quy trình: sau khi duyệt mới tạo giọng đọc, vì đổi một chữ sau đó là phải căn lại thời gian cả video.
+   Hỏi: "Brief và kịch bản này đã đúng ý chưa? Muốn sửa ý, giọng văn hay độ dài?" Đây là điểm duyệt 1/4 của quy trình: sau khi duyệt mới tạo giọng đọc, vì đổi một chữ sau đó là phải căn lại thời gian cả video.
 
 ## Checklist tự kiểm
 - [ ] Hook trong 20 giây đầu, có tình huống hoặc câu hỏi cụ thể, không mở bằng "Xin chào, hôm nay chúng ta sẽ…"

@@ -9,7 +9,7 @@
 | Hình chính | A người thật / B quay màn hình / C motion / D poster |
 | Người dẫn | giọng thuần / người thật / nhân vật |
 | Giọng đọc | file quay / ghi âm riêng / ElevenLabs (voice ID: …) / giọng AI (HoaiMy, NamMinh) / không lời |
-| Phong cách | TH / P1–P6 / kit khác / màu riêng |
+| Phong cách | TH / P1–P7 / kit khác / màu riêng |
 | Font | F1–F8 |
 | Nhạc & SFX | AI tạo (mood, bpm, seed) / nguồn miễn phí / không nhạc |
 | Thời lượng | ~5:00 (≈ 900 từ) |

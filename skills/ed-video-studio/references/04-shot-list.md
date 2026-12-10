@@ -1,6 +1,6 @@
-# Bước 4: Shot list, chọn khung cảnh và điền nội dung
+# Bước 4: Storyboard, shot list và duyệt từng cảnh cùng người dùng
 
-Mục tiêu: biến kịch bản thành một **timeline đủ chi tiết để dựng mà không phải đoán**. Mỗi cảnh chọn một khung có sẵn trong `blocks/` của Series Kit rồi điền nội dung và mốc giây. Bước này không cần người dùng duyệt: nhịp sẽ được duyệt trên pilot thật ở bước 5.
+Mục tiêu: biến kịch bản thành một **timeline đủ chi tiết để dựng mà không phải đoán**, rồi **cùng người dùng chỉnh từng cảnh** trước khi dựng thật. Mỗi cảnh chọn một khung có sẵn trong `blocks/` của Series Kit rồi điền nội dung và mốc giây. Đây là **điểm duyệt 2 (storyboard từng cảnh)**: người dùng không cần biết dựng phim, chỉ cần nhìn ảnh từng cảnh cùng lời đọc và nói cảnh này giữ, sửa, bỏ hay thêm. Nhịp chuyển động vẫn duyệt trên pilot thật ở bước 5.
 
 ## 1. Có mốc thời gian thật trước
 - Đã có giọng đọc (file ghi âm hoặc ElevenLabs) → chạy `voice-to-srt.md` để có `audio/narration.words.json`. Mọi mốc thời gian đều **lấy từ giọng thật**.
@@ -36,4 +36,15 @@ Mỗi khung có biến `times` (danh sách giây, tính từ đầu cảnh, ngă
 ## 4. Danh sách việc người dùng cần làm
 Cuối `shot-list.md` liệt kê mọi asset có trạng thái "cần người dùng gửi", ví dụ logo PNG nền trong suốt, ảnh sản phẩm, file giọng ElevenLabs của chương 3.
 
-Nếu có asset "cần người dùng gửi" (logo, ảnh) mà chưa có, báo người dùng một lần, ngắn gọn, rồi tiếp tục dựng phần không phụ thuộc vào asset đó. Không dừng chờ ở bước này.
+Nếu có asset "cần người dùng gửi" (logo, ảnh) mà chưa có, báo người dùng một lần, ngắn gọn, rồi tiếp tục phần không phụ thuộc vào asset đó. Không dừng chờ riêng asset, nhưng vẫn dừng ở duyệt storyboard (mục 5).
+
+## 5. Storyboard: ảnh từng cảnh và vòng chỉnh (DUYỆT 2)
+Người dùng càng tham gia kỹ ở đây, bản dựng càng ít phải làm lại. Mặc định là **duyệt từng cảnh**.
+
+1. **Dựng ảnh tĩnh từng shot** bằng khung của Series Kit và nội dung thật (cột `biến`), chụp ở giây đầy đủ nhất của shot: `<hf> snapshot --no-end --at <giây> -o storyboard/`. Đặt tên `storyboard/<id>.png`. Chưa cần giọng đọc hay nhạc. Shot loại `MỚI` chưa dựng được thì phác một ảnh tĩnh đơn giản và ghi "phác".
+2. **Gửi theo từng chương**, không đổ cả video một lần. Mỗi cảnh một thẻ gồm: ảnh, `id` và khoảng giây, lời đọc, chữ trên màn hình, khung đang dùng, và **một câu motion nói bằng lời thường** ("số 30% đếm lên khi đọc tới *ba mươi phần trăm*"). Cuối thẻ ghi sẵn lựa chọn: **Giữ · Sửa (nói sửa gì) · Bỏ · Thêm cảnh trước/sau · Đổi khung**.
+3. **Người dùng chỉnh được:** chữ trên màn hình, số ý và thứ tự, khung cảnh, màu nhấn, icon hay ảnh, độ dài, từ khóa neo, gộp hoặc tách cảnh. Đổi **lời đọc** đã có giọng thì báo rõ phải tạo lại giọng của chương đó và căn lại mốc.
+4. **Ghi lại ngay sau mỗi vòng:** cập nhật `shot-list.md` (cột `duyệt` ☐ → ☑), ghi `storyboard-feedback.md` (cảnh nào đổi, đổi gì, vì sao) để rút bài học vào nhật ký Series Kit. Gửi lại **chỉ những cảnh đã đổi**. Không giới hạn số vòng; chốt xong chương nào thì sang chương sau.
+5. **Phản biện khi cần:** thay đổi làm vỡ luật nhịp (cảnh đứng yên quá 10 giây, chữ quá 8 từ, hai cảnh liền cùng một khung) thì nói thẳng và đề xuất cách khác, để người dùng quyết.
+6. **Muốn nhanh:** người dùng nói "duyệt cả loạt" thì gửi một ảnh tổng (contact sheet) cùng 3–5 cảnh đinh, ghi chú "duyệt cả loạt" vào `PROGRESS.md`.
+7. Chỉ sang bước 5 khi mọi cảnh đã ☑ (hoặc người dùng đã duyệt cả loạt).

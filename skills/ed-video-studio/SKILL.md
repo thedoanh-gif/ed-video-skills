@@ -12,7 +12,7 @@ Skill điều phối (v1.6). Mục tiêu: người dùng chỉ cần đưa input
 
 1. Đã ghi mã trong yêu cầu (ví dụ "Phong cách: P3. Font: F4", từ trang hướng dẫn) thì dùng luôn, **không hỏi lại**; chỉ nhắc nếu lựa chọn có giới hạn (xem bảng dưới).
 2. Chưa ghi thì **gửi hai ảnh** `assets/styles/preview/chon-phong-cach.jpg` và `chon-font.jpg` (có công cụ gửi file thì gửi file, không thì đưa đường dẫn).
-3. Hỏi **một mã phong cách và một mã font** bằng tin nhắn, kèm đề xuất theo nội dung và lý do một dòng. Danh sách có 7 phong cách và 8 font, nên không ép vào hộp chọn chỉ vài đáp án; nếu dùng hộp chọn thì ghi rõ "hoặc gõ mã khác trong ảnh".
+3. Hỏi **một mã phong cách và một mã font** bằng tin nhắn, kèm đề xuất theo nội dung và lý do một dòng. Danh sách có 8 phong cách và 8 font, nên không ép vào hộp chọn chỉ vài đáp án; nếu dùng hộp chọn thì ghi rõ "hoặc gõ mã khác trong ảnh".
 4. Gom cùng lượt với giọng đọc, nhạc nền, logo (`references/01-intake.md`). Ghi mã đã chọn vào `brief.md` và Series Kit.
 
 | Mã | Phong cách | Hợp với |
@@ -24,8 +24,9 @@ Skill điều phối (v1.6). Mục tiêu: người dùng chỉ cần đưa input
 | P4 | Kẹo ngọt | Văn hóa, gắn kết, ngày lễ |
 | P5 | Dark Studio | Công nghệ, AI, hướng dẫn phần mềm, báo cáo số liệu |
 | P6 | Nhiều màu | Giới thiệu, hướng dẫn vui, truyền thông trẻ |
+| P7 | TH Pure (màu thuần thương hiệu theo EB) | Đào tạo, truyền thông nội bộ, bài cần đúng màu TH |
 
-Font: **F1** DINRoundOT (mặc định, chỉ nội bộ) · **F2** Montserrat · **F3** Segoe UI · **F4** Roboto · **F5** Open Sans · **F6** Josefin Sans · **F7** Roboto Slab · **F8** Constantia. F3, F8 chỉ dựng được trên Windows. P1–P4, P6 chưa dùng cho video dài và chỉ mới kiểm khổ 16:9.
+Font: **F1** DINRoundOT (mặc định, chỉ nội bộ) · **F2** Montserrat · **F3** Segoe UI · **F4** Roboto · **F5** Open Sans · **F6** Josefin Sans · **F7** Roboto Slab · **F8** Constantia. F3, F8 chỉ dựng được trên Windows. P1–P4, P6, P7 chưa dùng cho video dài và chỉ mới kiểm khổ 16:9.
 
 Cách áp vào dự án: `<python> <skill>/assets/styles/tao_mau.py --ap-dung <ma> --font <ma> --hf <du-an>/hf`, rồi làm theo `assets/styles/README.md`.
 
@@ -59,7 +60,7 @@ Trong bộ skill này, `<python>` là lệnh Python 3 chạy được trên máy
 - **Windows**: đặt `PYTHONUTF8=1` trước khi chạy script (PowerShell: `$env:PYTHONUTF8='1'`) để không lỗi chữ tiếng Việt.
 - Cài thư viện bằng `<python> -m pip install ...`.
 
-## Quy trình 8 bước, 3 điểm duyệt
+## Quy trình 8 bước, 4 điểm duyệt
 
 Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập nhật `PROGRESS.md` (mẫu `assets/templates/progress.md`) sau mỗi bước: đang ở bước nào, đã chốt gì, còn chờ gì. Nhờ vậy làm tiếp được ở phiên sau, và người khác đọc được. **[DUYỆT]** nghĩa là dừng lại, gửi kết quả, chờ người dùng đồng ý rồi mới đi tiếp.
 
@@ -69,17 +70,17 @@ Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập n
 | 1 | Hỏi một lượt, viết brief | `references/01-intake.md` | `brief.md`, `PROGRESS.md` | — (duyệt chung ở bước 2) |
 | 2 | Kịch bản, brief 5 dòng đặt ở đầu | gọi skill `ed-video-script` | `script.md`, `script-voice.txt`, `script-display.txt` | **[DUYỆT 1: brief + kịch bản]** |
 | 3 | Giọng đọc → mốc từng từ | `references/voice-to-srt.md` | `audio/chXX.mp3`, `audio/*.words.json` | — |
-| 4 | Shot list: chọn khung cảnh + điền nội dung | `references/04-shot-list.md` | `shot-list.md` | — |
-| 5 | Pilot: dựng thật chương 1 (hoặc 30 giây đầu) | `references/05-pilot.md` | `renders/pilot.mp4` + `styleframes/*.png` | **[DUYỆT 2: hình + nhịp]** |
+| 4 | **Storyboard**: shot list + ảnh từng cảnh, người dùng cùng chỉnh từng cảnh | `references/04-shot-list.md` | `shot-list.md`, `storyboard/*.png`, `storyboard-feedback.md` | **[DUYỆT 2: storyboard từng cảnh]** |
+| 5 | Pilot: dựng thật chương 1 (hoặc 30 giây đầu) | `references/05-pilot.md` | `renders/pilot.mp4` + `styleframes/*.png` | **[DUYỆT 3: hình + nhịp]** |
 | 6 | Dựng các chương còn lại, qua cổng QC | `references/06-build.md`, `references/motion-rules.md`, `references/quality-standards.md` | `hf/`, `renders/chXX.mp4`, `build-log.md` | — |
 | 7 | Review độc lập | gọi skill `ed-video-review` | `review/review-report.md` | — (phải đạt "Phải sửa = 0") |
-| 8 | Hoàn thiện, xuất theo kênh, ghi bài học | `references/08-finalize.md` | `final/` + nhật ký Series Kit | **[DUYỆT 3: bản cuối]** |
+| 8 | Hoàn thiện, xuất theo kênh, ghi bài học | `references/08-finalize.md` | `final/` + nhật ký Series Kit | **[DUYỆT 4: bản cuối]** |
 
 Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123_coffee-monday-tap-03/`.
 
-**Vì sao chỉ 3 điểm duyệt:** người dùng là CBNV, không phải đạo diễn. Họ nhận xét tốt trên thứ nhìn được như thật (kịch bản, một đoạn video thật, bản cuối), nhưng khó nhận xét "nhịp" trên animatic khối màu. Brief được duyệt chung với kịch bản vì sai brief sẽ lộ ra ngay ở phần tóm tắt kịch bản.
+**Vì sao có 4 điểm duyệt, và storyboard là điểm người dùng tham gia nhiều nhất:** người dùng là CBNV, không phải đạo diễn, nên họ nhận xét tốt trên thứ nhìn được như thật. Ở storyboard họ nhìn **ảnh từng cảnh với nội dung thật** (không phải khối màu trừu tượng) cùng lời đọc, và nói giữ, sửa, bỏ hay thêm cho **từng cảnh**: chữ trên màn hình, số ý, khung cảnh, màu nhấn, icon, thứ tự. Sửa ở đây rẻ hơn nhiều so với sửa sau khi dựng. Nhịp chuyển động thì vẫn duyệt trên pilot thật (DUYỆT 3). Brief được duyệt chung với kịch bản vì sai brief sẽ lộ ra ngay ở phần tóm tắt kịch bản. Người dùng muốn nhanh nói "duyệt cả loạt" thì gửi một ảnh tổng, mặc định vẫn là từng cảnh.
 
-**Chế độ Kỹ** (khi người dùng nói "chế độ kỹ", hoặc là người quản kit, hoặc làm tập đầu của series mới): thêm **[DUYỆT brief]** riêng sau bước 1, và **[DUYỆT style frames]** (4–6 ảnh tĩnh, xem `05-pilot.md` mục 1) trước khi dựng pilot. Tổng 5 điểm duyệt.
+**Chế độ Kỹ** (khi người dùng nói "chế độ kỹ", hoặc là người quản kit, hoặc làm tập đầu của series mới): thêm **[DUYỆT brief]** riêng sau bước 1, và **[DUYỆT style frames]** (4–6 ảnh tĩnh, xem `05-pilot.md` mục 1) trước khi dựng pilot. Tổng 6 điểm duyệt.
 
 **Chuẩn chất lượng gốc:** `references/quality-standards.md` (bóc từ video mẫu M1): 5 nguyên tắc motion, spec cảnh 7 mục, bí kíp xem lại, 5 lỗi AI hay mắc. Đọc file này **trước bước 4** và áp dụng đến hết quy trình.
 
@@ -88,9 +89,9 @@ Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123
 **Dựng từ khung cảnh có sẵn, không viết từ trang trắng.** Series Kit có thư mục `blocks/` (7 khung: title-card, big-number, three-points, compare, process-steps, key-message, cta-outro). Mỗi cảnh trong shot list chọn một khung rồi điền nội dung và mốc giây. Chỉ viết cảnh mới khi không khung nào phù hợp, và ghi rõ đó là loại cảnh mới (có thể đưa vào kit sau khi được duyệt).
 
 ### Nguyên tắc khi đi qua các bước
-- **Không nhảy bước.** Không tạo giọng khi kịch bản chưa duyệt, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
-- **Người dùng nói "làm luôn"**: vẫn giữ điểm duyệt **kịch bản** và **pilot**. Các điểm khác tự quyết và ghi giả định vào `brief.md`.
-- **Hỏi phong cách trước khi viết**: với video chưa có Series Kit đã chốt, hỏi **phong cách (TH, P1–P6), font (F1–F8), giọng đọc, nhạc** rồi mới viết brief và kịch bản, kể cả khi yêu cầu chỉ có một câu. Không tự quyết thay bốn mục này.
+- **Không nhảy bước.** Không tạo giọng khi kịch bản chưa duyệt, không dựng pilot khi storyboard chưa duyệt, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
+- **Người dùng nói "làm luôn"**: vẫn giữ điểm duyệt **kịch bản**, **storyboard** (gửi theo từng chương) và **pilot**. Các điểm khác tự quyết và ghi giả định vào `brief.md`.
+- **Hỏi phong cách trước khi viết**: với video chưa có Series Kit đã chốt, hỏi **phong cách (TH, P1–P7), font (F1–F8), giọng đọc, nhạc** rồi mới viết brief và kịch bản, kể cả khi yêu cầu chỉ có một câu. Không tự quyết thay bốn mục này.
 - **Hỏi ít, hỏi đúng**: tối đa 3 câu một lượt (riêng lượt phong cách ở bước 1 gom thành một lượt chọn đáp án), ưu tiên câu hỏi chọn đáp án A/B/C. Series đã có kit thì không hỏi lại phần kỹ thuật (màu, giọng, nhạc).
 - **Cho xem trên HyperFrames Studio**: mở màn hình xem trước ở điểm duyệt pilot và trước khi render bản cuối, không đợi người dùng hỏi (mục "Xem trước bằng HyperFrames Studio").
 - **Nhạc nền giữ một mức** suốt video, không tự nhỏ đi khi có giọng đọc. Chỉ dùng kiểu tự hạ (`--duck`) khi người dùng yêu cầu.
@@ -135,7 +136,7 @@ Khi người dùng chỉ cần phụ đề, ví dụ "chuyển file ghi âm này
 - `assets/kit.lock.json`: phiên bản công cụ đã ghim (HyperFrames, GSAP, edge-tts)
 - `assets/vendor/gsap.min.js`: GSAP chạy tại chỗ, không phụ thuộc CDN (mạng công ty hay chặn)
 - `assets/templates/`: mẫu `brief.md`, `shot-list.md`, `progress.md`
-- `assets/styles/`: **7 phong cách + 8 font** người dùng chọn khi bắt đầu (ảnh chọn trong `preview/`, `theme.css`, `tao_mau.py` để áp vào dự án)
+- `assets/styles/`: **8 phong cách + 8 font** người dùng chọn khi bắt đầu (ảnh chọn trong `preview/`, `theme.css`, `tao_mau.py` để áp vào dự án)
 - `assets/palettes.md`: mã màu của từng phong cách và cách làm bảng màu riêng
 - `references/audio-sources.md`: 5 lựa chọn giọng, nhạc và SFX (AI tạo hoặc nguồn miễn phí)
 - `scripts/tts_vi.py`: giọng AI tiếng Việt theo chương, có sẵn mốc từng từ

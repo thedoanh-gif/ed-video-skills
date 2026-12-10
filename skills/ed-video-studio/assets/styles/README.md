@@ -1,10 +1,10 @@
 # Bộ phong cách và font để người dùng chọn
 
-Người dùng chọn **một mã phong cách** (TH, P1–P6) và **một mã font** (F1–F8) ở bước Input.
+Người dùng chọn **một mã phong cách** (TH, P1–P7) và **một mã font** (F1–F8) ở bước Input.
 
 | File | Nội dung |
 |---|---|
-| `styles.json` | 7 phong cách: tên, hợp với, nhạc gợi ý, hình, chuyển động, font nên ghép, tình trạng, nội dung mẫu |
+| `styles.json` | 8 phong cách: tên, hợp với, nhạc gợi ý, hình, chuyển động, font nên ghép, tình trạng, nội dung mẫu |
 | `fonts.json` | 8 font: tên, hợp với, nguồn, file, `adjust` (cân cỡ chữ theo DINRoundOT) |
 | `<phong-cach>/theme.css` | Giao diện cho 7 khung của `th-default/blocks/` (P5 không có: dùng kit `dark-studio`) |
 | `fonts/` | Font giấy phép mở đi kèm (xem `fonts/README.md`) |
@@ -21,6 +21,7 @@ Người dùng chọn **một mã phong cách** (TH, P1–P6) và **một mã fo
 | P4 | Kẹo ngọt | Văn hóa, gắn kết, ngày lễ | bright | F6, F2 |
 | P5 | Dark Studio | Công nghệ, AI, hướng dẫn phần mềm, báo cáo số liệu | focus | F1, F4 |
 | P6 | Nhiều màu | Giới thiệu, hướng dẫn vui, truyền thông trẻ | bright | F2, F4 |
+| P7 | TH Pure (màu thuần thương hiệu theo EB) | Đào tạo, truyền thông nội bộ, bài cần đúng màu TH | calm | F1, F3 |
 
 Font: F1 DINRoundOT (mặc định, nội bộ) · F2 Montserrat · F3 Segoe UI (Windows) · F4 Roboto · F5 Open Sans · F6 Josefin Sans · F7 Roboto Slab · F8 Constantia (Windows).
 

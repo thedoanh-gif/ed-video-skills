@@ -20,7 +20,7 @@ Người dùng duyệt và ưng phần hình của một video chưa thuộc kit
 
 ## Tạo kit mới cho một series
 1. Chép `th-default` (trong skill `ed-video-studio/assets/series-kits/`) sang `03_series-kits/<series>/`.
-2. Chốt **mã phong cách** (TH, P1–P6) và **mã font** (F1–F8) từ `assets/styles/`; ghi vào `series-kit.md` mục 0 và lưu `theme.css` + font đã dùng vào kit. Style Bible mục 4 (A, B, C) vẫn dùng để chọn cách kể hình.
+2. Chốt **mã phong cách** (TH, P1–P7) và **mã font** (F1–F8) từ `assets/styles/`; ghi vào `series-kit.md` mục 0 và lưu `theme.css` + font đã dùng vào kit. Style Bible mục 4 (A, B, C) vẫn dùng để chọn cách kể hình.
 3. Chốt **người dẫn** và **voice profile** (voice ID ElevenLabs hoặc người đọc). Đây là phần khó đổi nhất về sau.
 4. Xin logo một lần, lưu vào `brand/`. Chỉnh token màu trong `frame.md` (các khung trong `blocks/` tự đổi theo). Dựng intro/footer riêng nếu series cần, lưu vào `blocks/`. Lưu style frames chụp từ pilot đã duyệt vào `styleframes/`.
 5. Từ tập 2 trở đi, các tập chỉ được **dùng lại** kit, không thiết kế lại.

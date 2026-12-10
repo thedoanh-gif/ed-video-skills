@@ -18,9 +18,9 @@ cd 04_projects/<du-an>
 
 ## 1b. Áp phong cách và font đã chọn
 ```bash
-<python> <skill>/assets/styles/tao_mau.py --ap-dung <TH|P1…P6> --font <F1…F8> --hf <du-an>/hf
+<python> <skill>/assets/styles/tao_mau.py --ap-dung <TH|P1…P7> --font <F1…F8> --hf <du-an>/hf
 ```
-- TH, P1–P4, P6: dán `hf/assets/phong-cach.css` vào `<style>` của `index.html` **sau** khối `:root` của `frame.md`; mỗi thẻ gắn khung thêm class `sb sb-<ten-ngan>` (bảng ở `assets/styles/README.md`). Thiếu class thì khung hiện kiểu mặc định.
+- TH, P1–P4, P6, P7: dán `hf/assets/phong-cach.css` vào `<style>` của `index.html` **sau** khối `:root` của `frame.md`; mỗi thẻ gắn khung thêm class `sb sb-<ten-ngan>` (bảng ở `assets/styles/README.md`). Thiếu class thì khung hiện kiểu mặc định.
 - P5: `engine/comp.py` tự chèn file đó khi chạy `build.py`; chọn F1 thì không cần chạy lệnh.
 - Font khác F1 làm chữ rộng, hẹp khác nhau: sau khi áp phải qua cổng QC và xem khung.
 

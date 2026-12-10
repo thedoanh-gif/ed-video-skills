@@ -12,7 +12,7 @@ Dùng khi video chưa thuộc series nào. Muốn lập series riêng (ví dụ 
 ## 0. Lựa chọn của series (điền ở bước Input của tập đầu tiên, sau đó giữ cố định)
 | Mục | Lựa chọn |
 |---|---|
-| Phong cách | `TH` (mặc định) · P1 · P2 · P3 · P4 · P6 · màu riêng (xem `assets/styles/`; P5 dùng kit `dark-studio`) |
+| Phong cách | `TH` (mặc định) · P1 · P2 · P3 · P4 · P6 · P7 · màu riêng (xem `assets/styles/`; P5 dùng kit `dark-studio`) |
 | Font | `F1` DINRoundOT (mặc định) · F2–F8 (xem `assets/styles/fonts.json`) |
 | Giọng đọc | file quay · ghi âm · ElevenLabs · giọng AI · không lời |
 | Nhạc nền | AI tạo (mood/bpm/seed) · tải nguồn miễn phí (ghi credit) · không nhạc |

@@ -1,0 +1,10 @@
+/* P7 · TH Pure — màu thuần thương hiệu TH theo EB Trình chiếu: xanh 00377B, vàng đồng 9B7734, xanh nhạt 88CCF0.
+   Nền sáng xanh nhạt, thẻ trắng bo mềm viền xanh nhạt, bóng mềm. Xanh 00377B dùng cho tiêu đề và nội dung. */
+:root{--bg:#F7FAFD;--bg-alt:#EAF5FC;--bg-dark:#00377B;--ink:#00377B;--ink-2:#5B6F8A;
+  --primary-deep:#00265A;--primary:#00377B;--accent:#9B7734;--accent-text:#7C5C27;--accent-on-dark:#C9A55C;
+  --card:#FFFFFF;--radius-card:22px;--card-border:2px solid #88CCF0;--card-shadow:0 14px 34px rgba(0,55,123,.14);
+  --font-display:'DINRoundOT',sans-serif}
+
+/* chữ ngắt dòng cân đối, không để rơi một chữ */
+#root .title,#root .msg,#root .label,#root .txt,#root .lab{text-wrap:balance}
+#root .sb-compare .bad .mk{background:#5B6F8A}

@@ -8,7 +8,7 @@ Bộ 5 skill cho Claude Code để làm video motion graphic trên [HyperFrames]
 
 | Skill | Việc làm | Ai dùng |
 |---|---|---|
-| `ed-video-studio` | Điều phối từ input đến MP4, 3 điểm duyệt | Người làm video |
+| `ed-video-studio` | Điều phối từ input đến MP4, 4 điểm duyệt | Người làm video |
 | `ed-video-script` | Viết kịch bản (lời đọc + ý hình) | Gọi trong quy trình, dùng riêng cũng được |
 | `ed-video-illustrate` | Thiết kế cảnh minh họa và chuyển động cho từng ý | Khi cần hình minh họa kỹ |
 | `ed-video-review` | Review độc lập, xuất danh sách cần sửa | Gọi trong quy trình, dùng riêng cũng được |
@@ -16,7 +16,7 @@ Bộ 5 skill cho Claude Code để làm video motion graphic trên [HyperFrames]
 
 ## Phong cách và font
 
-7 phong cách (TH BlueGold, P1 đến P6) và 8 font (F1 đến F8). Khi bắt đầu một video, skill gửi ảnh để bạn chọn.
+8 phong cách (TH BlueGold, P1 đến P7) và 8 font (F1 đến F8). Khi bắt đầu một video, skill gửi ảnh để bạn chọn.
 
 ![Chọn phong cách](skills/ed-video-studio/assets/styles/preview/chon-phong-cach.jpg)
 
@@ -46,7 +46,7 @@ Làm cho mình 1 video 5 phút về [chủ đề], cho [người xem], phát tr�
 Tài liệu nội dung mình đính kèm.
 ```
 
-Claude hỏi phong cách, font, giọng, nhạc, rồi dừng ở 3 điểm để bạn duyệt: kịch bản, đoạn pilot và bản cuối.
+Claude hỏi phong cách, font, giọng, nhạc, rồi dừng ở 4 điểm để bạn duyệt: kịch bản, storyboard (bạn cùng chỉnh từng cảnh), đoạn pilot và bản cuối.
 
 ## Không có trong repo
 

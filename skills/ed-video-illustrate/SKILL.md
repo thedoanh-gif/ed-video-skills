@@ -44,7 +44,7 @@ Chưa qua hai cổng thì không viết spec cảnh. Gửi duyệt một **bản
 - Chữ trên cảnh ≥ 28px (tốt hơn ≥ 36px); số/từ khóa ≥ 60px.
 
 ## Gửi duyệt
-Không bắt người dùng duyệt từng cảnh. Gửi **1 ảnh storyboard** (mỗi nhịp ý một khung chụp ở thời điểm đầy đủ nhất) cùng danh sách 3–5 cảnh "đinh" của video và hỏi một câu: "Phong cách minh họa này đã hấp dẫn và đúng ý chưa?".
+Storyboard là nơi người dùng tham gia nhiều nhất: gửi **từng cảnh** theo chương (ảnh khung chụp ở thời điểm đầy đủ nhất, lời đọc, ý chính, hành động và từ khóa neo), mỗi cảnh kèm lựa chọn Giữ / Sửa / Bỏ / Thêm, theo quy trình ở `ed-video-studio/references/04-shot-list.md` mục 5. Chỉ gửi lại những cảnh đã sửa. Người dùng nói "duyệt cả loạt" thì gửi **1 ảnh storyboard** (mỗi nhịp ý một khung) cùng danh sách 3–5 cảnh "đinh" và hỏi một câu: "Phong cách minh họa này đã hấp dẫn và đúng ý chưa?".
 
 ## Lỗi hay gặp (đã xảy ra, tập đầu của series Kỹ năng giao tiếp)
 - Giữ nguyên khuôn chữ trái + icon phải, chỉ thêm animation → người dùng nhận xét ngay là "chỉ đổi hình thức".

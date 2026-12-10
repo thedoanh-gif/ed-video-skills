@@ -76,5 +76,17 @@
    "compare_head": "Khi chưa rõ việc", "avoid": ["Im lặng tự đoán", "Đợi đến hạn mới hỏi"], "do": ["Hỏi ngay người kèm", "Ghi lại để khỏi quên"],
    "points_head": "Ba người nên biết", "points": ["Người kèm của bạn", "Quản lý trực tiếp", "Bạn cùng đội"],
    "message": "Hỏi sớm là cách học nhanh nhất", "highlight": "Hỏi sớm",
-   "outro": "Chào mừng bạn!", "action": "Hẹn người kèm tuần này"}}
+   "outro": "Chào mừng bạn!", "action": "Hẹn người kèm tuần này"}},
+ {"code": "P7", "fonts_hint": ["F1", "F3"], "folder": "P7-th-pure", "name": "TH Pure", "fit": "Đào tạo, truyền thông nội bộ, bài của TH cần đúng màu thương hiệu",
+  "swatch": ["#F7FAFD", "#00377B", "#9B7734"], "music": "calm",
+  "look": "Màu thuần thương hiệu TH theo EB: nền sáng xanh nhạt, thẻ trắng bo mềm viền xanh nhạt, tiêu đề xanh 00377B, nhấn vàng đồng.",
+  "motion": "Chữ và thẻ trượt vào nhẹ, dừng gọn. Không nảy.",
+  "status": "Mới: giao diện cho 7 khung dựng sẵn",
+  "content": {"eyebrow": "TH ACADEMY", "title": "Đào tạo đúng nhịp", "subtitle": "Một chương trình, một màu thương hiệu",
+   "number": ["3", "màu", "xanh, vàng đồng và xanh nhạt làm nên diện mạo TH"],
+   "steps_head": "Đăng ký khóa học", "steps": ["Gửi đề nghị", "Quản lý duyệt", "Nhận lịch học", "Cập nhật kết quả"],
+   "compare_head": "Khi làm slide", "avoid": ["Tự chọn màu lạ", "Mỗi trang một kiểu"], "do": ["Dùng đúng bộ màu TH", "Một màu nhấn mỗi trang"],
+   "points_head": "Ba điều cần nhớ", "points": ["Xanh cho tiêu đề và nội dung", "Vàng đồng cho điểm nhấn", "Màu bổ trợ dùng ít"],
+   "message": "Một màu thương hiệu, một diện mạo thống nhất", "highlight": "một diện mạo thống nhất",
+   "outro": "Bắt đầu từ bài đầu tiên", "action": "Chọn P7 khi tạo video mới"}}
 ]

@@ -2,6 +2,11 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Dòng tiêu đề viết đúng dạng `## số bản · ngày · tên ngắn`: trang hướng dẫn và `cap-nhat.py` đọc từ đây.
 
+## 1.7 · 10/12/2026 · Màu P7 TH Pure, storyboard duyệt từng cảnh
+- Thêm phong cách **P7 TH Pure**: màu thuần thương hiệu TH lấy từ file EB Trình chiếu (xanh 00377B, vàng đồng 9B7734, xanh nhạt 88CCF0), có giao diện cho 7 khung dựng sẵn. Tổng 8 phong cách.
+- Bước Storyboard thành điểm duyệt riêng (DUYỆT 2): người dùng xem ảnh từng cảnh theo chương và chỉnh kỹ từng cảnh (giữ, sửa, bỏ, thêm, đổi khung). Quy trình có 4 điểm duyệt (chế độ Kỹ: 6).
+- Muốn nhanh vẫn nói "duyệt cả loạt".
+
 ## 1.6 · 03/12/2026 · Video người thật + minh họa
 - Chuẩn mới cho video có người nói trước camera: xen kẽ người toàn khung, người một bên + hình một bên, minh họa toàn khung; chuyển cảnh liền mạch, không giật.
 - Minh họa dùng một bộ Icons8 cùng phong cách (mặc định Notion Line Art, bản miễn phí không đóng dấu).
