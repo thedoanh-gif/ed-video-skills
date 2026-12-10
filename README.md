@@ -46,7 +46,7 @@ Làm cho mình 1 video 5 phút về [chủ đề], cho [người xem], phát tr�
 Tài liệu nội dung mình đính kèm.
 ```
 
-Claude hỏi phong cách, font, giọng, nhạc, rồi dừng ở 4 điểm để bạn duyệt: kịch bản, storyboard (bạn cùng chỉnh từng cảnh), đoạn pilot và bản cuối.
+Claude hỏi phong cách, font, giọng, nhạc, rồi dừng ở 4 điểm để bạn duyệt: kịch bản, storyboard (AI mời bạn xem kỹ), đoạn pilot và bản cuối.
 
 ## Không có trong repo
 

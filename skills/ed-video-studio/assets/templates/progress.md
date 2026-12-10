@@ -9,7 +9,7 @@ Series Kit: <tên kit> · Cập nhật lần cuối: <ngày giờ>
 | 1 | Brief | ☐ | brief.md | |
 | 2 | Kịch bản **[DUYỆT 1]** | ☐ | script.md | |
 | 3 | Giọng đọc + mốc từ | ☐ | audio/ | |
-| 4 | Storyboard từng cảnh **[DUYỆT 2]** | ☐ | shot-list.md, storyboard/ | cảnh đã ☑: 0/N |
+| 4 | Storyboard **[DUYỆT 2: xem kỹ]** | ☐ | shot-list.md, storyboard/ | |
 | 5 | Pilot **[DUYỆT 3]** | ☐ | renders/pilot.mp4 | |
 | 6 | Dựng + cổng QC | ☐ | renders/chXX.mp4, build-log.md | |
 | 7 | Review (Phải sửa = 0) | ☐ | review/review-report.md | |

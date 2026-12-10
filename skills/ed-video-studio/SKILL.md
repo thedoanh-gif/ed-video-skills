@@ -70,7 +70,7 @@ Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập n
 | 1 | Hỏi một lượt, viết brief | `references/01-intake.md` | `brief.md`, `PROGRESS.md` | — (duyệt chung ở bước 2) |
 | 2 | Kịch bản, brief 5 dòng đặt ở đầu | gọi skill `ed-video-script` | `script.md`, `script-voice.txt`, `script-display.txt` | **[DUYỆT 1: brief + kịch bản]** |
 | 3 | Giọng đọc → mốc từng từ | `references/voice-to-srt.md` | `audio/chXX.mp3`, `audio/*.words.json` | — |
-| 4 | **Storyboard**: shot list + ảnh từng cảnh, người dùng cùng chỉnh từng cảnh | `references/04-shot-list.md` | `shot-list.md`, `storyboard/*.png`, `storyboard-feedback.md` | **[DUYỆT 2: storyboard từng cảnh]** |
+| 4 | **Storyboard**: shot list + ảnh từng cảnh, mời người duyệt xem kỹ | `references/04-shot-list.md` | `shot-list.md`, `storyboard/*.png`, `storyboard-feedback.md` | **[DUYỆT 2: xem kỹ storyboard]** |
 | 5 | Pilot: dựng thật chương 1 (hoặc 30 giây đầu) | `references/05-pilot.md` | `renders/pilot.mp4` + `styleframes/*.png` | **[DUYỆT 3: hình + nhịp]** |
 | 6 | Dựng các chương còn lại, qua cổng QC | `references/06-build.md`, `references/motion-rules.md`, `references/quality-standards.md` | `hf/`, `renders/chXX.mp4`, `build-log.md` | — |
 | 7 | Review độc lập | gọi skill `ed-video-review` | `review/review-report.md` | — (phải đạt "Phải sửa = 0") |
@@ -78,7 +78,7 @@ Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập n
 
 Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123_coffee-monday-tap-03/`.
 
-**Vì sao có 4 điểm duyệt, và storyboard là điểm người dùng tham gia nhiều nhất:** người dùng là CBNV, không phải đạo diễn, nên họ nhận xét tốt trên thứ nhìn được như thật. Ở storyboard họ nhìn **ảnh từng cảnh với nội dung thật** (không phải khối màu trừu tượng) cùng lời đọc, và nói giữ, sửa, bỏ hay thêm cho **từng cảnh**: chữ trên màn hình, số ý, khung cảnh, màu nhấn, icon, thứ tự. Sửa ở đây rẻ hơn nhiều so với sửa sau khi dựng. Nhịp chuyển động thì vẫn duyệt trên pilot thật (DUYỆT 3). Brief được duyệt chung với kịch bản vì sai brief sẽ lộ ra ngay ở phần tóm tắt kịch bản. Người dùng muốn nhanh nói "duyệt cả loạt" thì gửi một ảnh tổng, mặc định vẫn là từng cảnh.
+**Vì sao có 4 điểm duyệt, và storyboard phải được xem kỹ:** người dùng là CBNV, không phải đạo diễn, nên họ nhận xét tốt trên thứ nhìn được như thật. Storyboard là lần cuối họ nhìn toàn bộ cảnh (ảnh từng cảnh với nội dung thật, kèm lời đọc) trước khi dựng, và sửa ở đây rẻ hơn nhiều so với sửa sau khi dựng. Vì vậy AI **không hỏi cho có** ("ổn chưa?") mà **mời người duyệt xem kỹ** và nêu rõ những điểm cần soi (lời đọc, chữ trên màn hình, số ý và thứ tự, cảnh thiếu hoặc thừa, số liệu và tên riêng); mẫu lời mời ở `references/04-shot-list.md` mục 5. Nhịp chuyển động thì duyệt trên pilot thật (DUYỆT 3). Brief được duyệt chung với kịch bản vì sai brief sẽ lộ ra ngay ở phần tóm tắt kịch bản.
 
 **Chế độ Kỹ** (khi người dùng nói "chế độ kỹ", hoặc là người quản kit, hoặc làm tập đầu của series mới): thêm **[DUYỆT brief]** riêng sau bước 1, và **[DUYỆT style frames]** (4–6 ảnh tĩnh, xem `05-pilot.md` mục 1) trước khi dựng pilot. Tổng 6 điểm duyệt.
 
@@ -90,7 +90,7 @@ Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123
 
 ### Nguyên tắc khi đi qua các bước
 - **Không nhảy bước.** Không tạo giọng khi kịch bản chưa duyệt, không dựng pilot khi storyboard chưa duyệt, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
-- **Người dùng nói "làm luôn"**: vẫn giữ điểm duyệt **kịch bản**, **storyboard** (gửi theo từng chương) và **pilot**. Các điểm khác tự quyết và ghi giả định vào `brief.md`.
+- **Người dùng nói "làm luôn"**: vẫn giữ điểm duyệt **kịch bản**, **storyboard** (vẫn mời xem kỹ) và **pilot**. Các điểm khác tự quyết và ghi giả định vào `brief.md`.
 - **Hỏi phong cách trước khi viết**: với video chưa có Series Kit đã chốt, hỏi **phong cách (TH, P1–P7), font (F1–F8), giọng đọc, nhạc** rồi mới viết brief và kịch bản, kể cả khi yêu cầu chỉ có một câu. Không tự quyết thay bốn mục này.
 - **Hỏi ít, hỏi đúng**: tối đa 3 câu một lượt (riêng lượt phong cách ở bước 1 gom thành một lượt chọn đáp án), ưu tiên câu hỏi chọn đáp án A/B/C. Series đã có kit thì không hỏi lại phần kỹ thuật (màu, giọng, nhạc).
 - **Cho xem trên HyperFrames Studio**: mở màn hình xem trước ở điểm duyệt pilot và trước khi render bản cuối, không đợi người dùng hỏi (mục "Xem trước bằng HyperFrames Studio").
