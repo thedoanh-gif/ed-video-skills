@@ -1,6 +1,6 @@
-# Bước 4: Storyboard, shot list và mời người duyệt xem kỹ
+# Bước 4: Storyboard, shot list và trang storyboard.html
 
-Mục tiêu: biến kịch bản thành một **timeline đủ chi tiết để dựng mà không phải đoán**, rồi **mời người duyệt xem kỹ storyboard** trước khi dựng thật. Mỗi cảnh chọn một khung có sẵn trong `blocks/` của Series Kit rồi điền nội dung và mốc giây. Đây là **điểm duyệt 2**: người dùng không cần biết dựng phim, chỉ cần nhìn ảnh từng cảnh cùng lời đọc. Nhịp chuyển động vẫn duyệt trên pilot thật ở bước 5.
+Mục tiêu: biến kịch bản thành một **timeline đủ chi tiết để dựng mà không phải đoán**, rồi đưa người duyệt **một trang `storyboard.html` đầy đủ** để xem trước khi dựng thật. Mỗi cảnh chọn một khung có sẵn trong `blocks/` của Series Kit rồi điền nội dung và mốc giây. Đây là **điểm duyệt 2**: người dùng không cần biết dựng phim, chỉ cần nhìn ảnh từng cảnh cùng lời đọc. Nhịp chuyển động vẫn duyệt trên pilot thật ở bước 5.
 
 ## 1. Có mốc thời gian thật trước
 - Đã có giọng đọc (file ghi âm hoặc ElevenLabs) → chạy `voice-to-srt.md` để có `audio/narration.words.json`. Mọi mốc thời gian đều **lấy từ giọng thật**.
@@ -38,14 +38,14 @@ Cuối `shot-list.md` liệt kê mọi asset có trạng thái "cần người d
 
 Nếu có asset "cần người dùng gửi" (logo, ảnh) mà chưa có, báo người dùng một lần, ngắn gọn, rồi tiếp tục phần không phụ thuộc vào asset đó. Không dừng chờ riêng asset, nhưng vẫn dừng ở duyệt storyboard (mục 5).
 
-## 5. Storyboard: mời người duyệt xem kỹ (DUYỆT 2)
-Storyboard là lần cuối người dùng nhìn toàn bộ cảnh trước khi dựng thật, và sửa ở đây rẻ hơn nhiều so với sửa sau. Vì vậy **không xin duyệt bằng một câu "ổn chưa?"**: phải mời họ xem kỹ và nói rõ cần soi gì.
+## 5. Storyboard: đưa trang storyboard.html đầy đủ (DUYỆT 2)
+Sửa ở storyboard rẻ hơn nhiều so với sửa sau khi dựng, nên người duyệt cần thấy **đủ mọi cảnh trong một trang**. Không bắt duyệt từng cảnh.
 
-1. **Dựng ảnh tĩnh từng shot** bằng khung của Series Kit và nội dung thật (cột `biến`), chụp ở giây đầy đủ nhất của shot: `<hf> snapshot --no-end --at <giây> -o storyboard/`. Đặt tên `storyboard/<id>.png`. Chưa cần giọng đọc hay nhạc. Shot loại `MỚI` chưa dựng được thì phác một ảnh tĩnh đơn giản và ghi "phác".
-2. **Gửi gọn nhưng đủ:** một ảnh tổng (contact sheet) để nhìn cả video, các ảnh từng cảnh trong `storyboard/`, và một bảng ngắn (mã cảnh, giây, lời đọc, chữ trên màn hình, khung). Video dài thì gửi theo chương cho dễ xem.
-3. **Mời xem kỹ bằng lời mời cụ thể**, ví dụ: "Đây là storyboard của video. Bạn xem kỹ giúp tôi trước khi dựng thật, vì sửa ở đây rẻ hơn nhiều so với sửa sau. Bạn soát giúp: (1) mỗi cảnh có đúng ý lời đọc không; (2) chữ trên màn hình đúng, đủ, không thừa; (3) số ý và thứ tự hợp lý chưa; (4) có cảnh nào thiếu, thừa hoặc lặp khung; (5) số liệu, tên riêng, tên chương trình đã đúng chưa. Cảnh nào muốn sửa thì ghi mã cảnh (ví dụ c02-s05) và nói sửa gì."
-4. **Không bắt duyệt từng cảnh**, nhưng cũng không coi một chữ "ok" là đã xem kỹ: nếu người dùng trả lời quá ngắn ngay sau khi gửi, nhắc **một lần**, ngắn, rằng số liệu và tên riêng là chỗ dễ sót, rồi chờ họ xác nhận.
-5. **Có góp ý thì sửa:** ghi vào `shot-list.md` và `storyboard-feedback.md` (cảnh nào đổi, đổi gì, vì sao, để rút bài học vào nhật ký Series Kit), dựng lại ảnh **chỉ những cảnh đã đổi**, gửi lại kèm lời mời xem kỹ các cảnh đó. Lặp đến khi người dùng nói đã xem kỹ và đồng ý.
+1. **Dựng ảnh tĩnh từng shot** bằng khung của Series Kit và nội dung thật (cột `biến`), chụp ở giây đầy đủ nhất của shot: `<hf> snapshot --no-end --at <giây> -o storyboard/`. Đặt tên `storyboard/<id>.png` (ví dụ `c02-s05.png`). Chưa cần giọng đọc hay nhạc. Shot loại `MỚI` chưa dựng được thì phác một ảnh tĩnh đơn giản; cảnh không có ảnh vẫn hiện trong trang, ghi "chưa có ảnh".
+2. **Tạo trang xem:** `<python> <skill>/scripts/make_storyboard.py <thu-muc-du-an>` → `storyboard.html`. Một file đứng một mình (ảnh nhúng sẵn), mở bằng trình duyệt, không cần mạng. Mỗi cảnh một thẻ: ảnh, mã cảnh, giây, lời đọc, chữ trên màn hình, chuyển động, khung, âm thanh, asset. Đầu trang có mục lục theo chương và 5 điểm nên soát (lời đọc, chữ trên màn hình, số ý và thứ tự, cảnh thiếu hoặc thừa, số liệu và tên riêng).
+3. **Gửi file kèm một lời nhắn ngắn:** "Đây là storyboard đầy đủ để bạn xem; cảnh nào cần sửa thì ghi mã cảnh (ví dụ c02-s05) và nói sửa gì." Có công cụ gửi file thì gửi file, không thì đưa đường dẫn. Mở sẵn trang cho người dùng nếu máy cho phép.
+4. **Người duyệt đã ok thì đi tiếp**, không hỏi thêm hay nhắc lại.
+5. **Có góp ý thì sửa:** cập nhật `shot-list.md`, dựng lại ảnh những cảnh đã đổi, chạy lại `make_storyboard.py`, gửi trang mới. Ghi cảnh nào đổi và vì sao vào `storyboard-feedback.md` để rút bài học vào nhật ký Series Kit.
 6. **Phản biện khi cần:** thay đổi làm vỡ luật nhịp (cảnh đứng yên quá 10 giây, chữ quá 8 từ, hai cảnh liền cùng một khung) thì nói thẳng và đề xuất cách khác, để người dùng quyết.
 7. **Đổi lời đọc** đã có giọng thì báo rõ phải tạo lại giọng của chương đó và căn lại mốc.
-8. Chỉ sang bước 5 khi người dùng đã đồng ý storyboard.
+8. Chỉ sang bước 5 khi người dùng đã ok storyboard.

@@ -44,7 +44,7 @@ Chưa qua hai cổng thì không viết spec cảnh. Gửi duyệt một **bản
 - Chữ trên cảnh ≥ 28px (tốt hơn ≥ 36px); số/từ khóa ≥ 60px.
 
 ## Gửi duyệt
-Storyboard cần người duyệt **xem kỹ**: gửi **1 ảnh storyboard** (mỗi nhịp ý một khung chụp ở thời điểm đầy đủ nhất) cùng ảnh từng cảnh và danh sách 3–5 cảnh "đinh" của video, rồi mời xem kỹ theo mẫu ở `ed-video-studio/references/04-shot-list.md` mục 5, không chỉ hỏi "đã đúng ý chưa?". Cảnh nào được góp ý thì sửa và gửi lại đúng cảnh đó.
+Đưa **một trang `storyboard.html` đầy đủ** (ảnh từng cảnh, lời đọc, chữ trên màn hình, chuyển động) để người duyệt xem, tạo bằng `ed-video-studio/scripts/make_storyboard.py`, kèm một lời nhắn ngắn. Họ đã ok thì đi tiếp; có góp ý theo mã cảnh thì sửa và đưa lại trang mới.
 
 ## Lỗi hay gặp (đã xảy ra, tập đầu của series Kỹ năng giao tiếp)
 - Giữ nguyên khuôn chữ trái + icon phải, chỉ thêm animation → người dùng nhận xét ngay là "chỉ đổi hình thức".
