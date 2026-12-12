@@ -1,0 +1,20 @@
+{
+  "_ghi_chu": "Cấu hình của video mẫu 'Bữa ăn 5 sao' (32 giây, duyệt 12/12/2026). Đường dẫn tính từ thư mục dự án. 'step': true = bước bay lên thành chấm tròn; câu không có 'label' thì chỉ có phụ đề.",
+  "out": "Bua-an-5-sao_FINAL_32s.mp4",
+  "total": 32.0,
+  "font": "",
+  "script": "ab/kich-ban.txt",
+  "voice_dir": "ab/voice11",
+  "aroll": "ab/aroll.mp4",
+  "gradient": "ab/gradient.png",
+  "end_clip": "ab/b/dong_co_ket2.mp4",
+  "end_title": "BÒ KHỎE · ĂN NGON · SỮA NGON",
+  "end_border": "0x1F3A2A",
+  "lines": {
+    "1": {"label": ["BỮA ĂN", "5 SAO"], "broll": ["ab/b/flycam.mp4"]},
+    "2": {"label": ["01", "CỎ TƯƠI"], "broll": ["ab/b/co_slow.mp4"], "step": true},
+    "3": {"label": ["02", "KIỂM ĐỊNH"], "broll": ["ab/b/ong.mp4", "ab/b/khay.mp4"], "step": true},
+    "4": {"label": ["03", "PHỐI TRỘN"], "broll": ["ab/b/tron1.mp4", "ab/b/tron2.mp4"], "step": true},
+    "5": {"label": ["04", "DỌN LÊN MÁNG"], "broll": ["ab/b/don.mp4"], "step": true}
+  }
+}
