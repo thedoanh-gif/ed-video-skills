@@ -1,11 +1,11 @@
 ---
 name: ed-video-studio
-description: 'Làm video motion graphic chuẩn TH trên HyperFrames từ input đến MP4: video ~5 phút, người thật kèm minh họa, bản tin, đào tạo; giữ phong cách và giọng đồng nhất theo series.'
+description: 'Làm video motion graphic chuẩn TH trên HyperFrames từ input đến MP4: video ~5 phút, người thật kèm minh họa, ghép cảnh thực tế từ video có sẵn (A-roll + B-roll), bản tin, đào tạo; giữ phong cách và giọng đồng nhất theo series.'
 ---
 
 # ED_Video Studio
 
-Skill điều phối (v1.6). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 3 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
+Skill điều phối (v1.8). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 3 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
 
 ## Khi bắt đầu: người dùng chọn phong cách và font
 Áp dụng cho mọi video **chưa có Series Kit đã chốt**. Làm trước khi viết brief và kịch bản.
@@ -109,6 +109,17 @@ Chuẩn đã được duyệt ở bản 1.6, chi tiết trong `ed-video-illustra
 - **Mã mẫu**: `assets/engines/nguoi-that-v3/` (đọc README trong đó).
 - Dựng thử 40–45 giây có đủ 3 kiểu khung rồi mới làm cả video; gửi bản xem đã nén + SRT + ghi chú mục lục theo phút:giây.
 
+## Video ghép cảnh thực tế (cắt từ video có sẵn, A-roll + B-roll)
+Người dùng chọn **Hình chính E** (`01-intake.md`), hoặc đưa link video của công ty và nhờ "cắt cảnh, ghép thành video mới". Chuẩn đã duyệt ở bản 1.8, chi tiết trong `references/ghep-canh-thuc-te.md`; **đọc hết file đó trước khi làm** và áp dụng ngay từ bản đầu:
+- **Nguồn**: chỉ video của công ty hoặc được phép dùng; tải bằng `yt-dlp` kèm mô tả, lời mới chỉ dùng dữ kiện có trong nguồn.
+- **Cảnh sạch**: tách cảnh bằng `assets/engines/ghep-canh-ab/tach_canh.py`, xem **2 khung mỗi cảnh**; bỏ cảnh có chữ chèn, hiệu ứng, người đang nói, khung chuyển cảnh; cắt lùi 0,1–0,15 giây mỗi đầu.
+- **A-roll** chạy liền suốt video (nối các cảnh cùng không gian, zoom chậm, tối nhẹ). **B-roll** hiện trong **khối tròn 600px mở từ tâm**, viền trắng 8px, theo từng câu; **các bước 01–04 thu nhỏ bay lên thành hàng chấm tròn** trên đầu khung, có tên bước; bước nào cũng có video.
+- **Chữ**: DINRoundOT Bold cho mọi chữ, nền chuyển tối mép trái và dưới, phụ đề câu dài tự ngắt 2 dòng cân nhau.
+- **Cảnh kết**: hình sáng toàn khung (không phủ đen, không mờ về đen), giữ ≥ 3 giây sau câu cuối, đúng tổng thời lượng người dùng yêu cầu.
+- **Giọng**: lời mới bằng giọng AI. ElevenLabs thì tạo cả bài một lần (`generations_count=1`), "TH" viết "Tê Hát", cắt câu ở khoảng lặng; người dùng gọi tên giọng thì tìm đúng tên.
+- **Dựng**: `cat_canh.py` cắt clip → `dung_ab.py <du-an> <cau-hinh.json>` (mẫu `mau-bua-an-5-sao.json`), không cần HyperFrames. Mỗi lần render tự chụp 8–12 khung kiểm tra trước khi gửi.
+- **Điểm duyệt rút gọn** cho video ≤ 60 giây: DUYỆT 1 kịch bản + danh sách cảnh (bảng ảnh cảnh đã chọn), DUYỆT 2 bản dựng đầu tiên, DUYỆT 3 bản final; báo tiến độ ngắn sau mỗi bước dài.
+
 ## Xem trước bằng HyperFrames Studio
 `<hf> preview <du-an>/hf` mở Studio (cổng mặc định 3002): phát cả video, kéo timeline, nghe âm thanh đã trộn.
 - Ứng dụng Claude có khung trình duyệt: khai báo trong `.claude/launch.json` rồi mở bằng công cụ preview. Trên Windows dùng `"runtimeExecutable": "npx.cmd"`, `"runtimeArgs": ["-y", "hyperframes@0.9.84", "preview", "<đường dẫn tuyệt đối tới hf>", "--port=3002", "--no-open", "--foreground"]`. Công cụ báo không thấy `launch.json` thì tạo file ở đúng thư mục nó nêu.
@@ -122,6 +133,7 @@ Khi người dùng chỉ cần phụ đề, ví dụ "chuyển file ghi âm này
 ## Giới hạn cần nói rõ với người dùng
 - TTS có sẵn của HyperFrames **không có tiếng Việt**. Giọng tiếng Việt lấy từ file quay, file ghi âm, ElevenLabs, hoặc giọng AI qua `tts_vi.py` (edge-tts cần internet; giọng AI dùng tốt cho video nội bộ).
 - Nhân vật dẫn chuyện chỉ dùng khi người dùng tự cung cấp.
+- Video ghép cảnh thực tế chỉ dùng cảnh của công ty hoặc được phép dùng; cảnh có người nói không ghép được với lời mới (khẩu hình lệch).
 - Một video 5 phút **render theo chương**. Sửa chương nào chỉ render lại chương đó.
 - Logo: kit không kèm logo. Người dùng gửi file logo (PNG nền trong suốt hoặc SVG) một lần, lưu vào `03_series-kits/<series>/brand/`.
 - Font DINRoundOT là font thương hiệu TH, chỉ dùng cho tài liệu nội bộ TH. Video ra ngoài thì chọn font khác trong F2–F8.
@@ -149,3 +161,4 @@ Khi người dùng chỉ cần phụ đề, ví dụ "chuyển file ghi âm này
 - `scripts/doctor.py`: kiểm tra môi trường và phiên bản ghim, chỉ đưa cách sửa không cần quyền admin
 - `scripts/snap_cuts.py`: cắt đoạn thừa trong file quay tại khoảng lặng thật, không rơi chữ, có kiểm lại bằng nhận dạng giọng
 - `assets/engines/nguoi-that-v3/`: mã dựng mẫu video người thật + minh họa (3 kiểu khung, bản đồ hành trình, chuyển động liền mạch)
+- `assets/engines/ghep-canh-ab/`: mã dựng video **ghép cảnh thực tế A/B roll** (`tach_canh.py`, `cat_canh.py`, `dung_ab.py`, cấu hình mẫu); chuẩn ở `references/ghep-canh-thuc-te.md`

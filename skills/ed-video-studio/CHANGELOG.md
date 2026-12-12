@@ -2,6 +2,13 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Dòng tiêu đề viết đúng dạng `## số bản · ngày · tên ngắn`: trang hướng dẫn và `cap-nhat.py` đọc từ đây.
 
+## 1.8 · 12/12/2026 · Video ghép cảnh thực tế (A-roll + B-roll)
+- Dạng video mới **ghép cảnh thực tế**: cắt cảnh từ video có sẵn của công ty, thêm lời mới. A-roll chạy liền làm nền, B-roll hiện trong khối tròn mở từ tâm theo từng câu; các bước thu nhỏ bay lên thành hàng chấm tròn trên đầu khung; cảnh kết sáng toàn khung, không phủ đen.
+- Nguyên tắc chọn cảnh sạch: bỏ cảnh có chữ chèn, hiệu ứng, người đang nói, khung chuyển cảnh; xem 2 khung mỗi cảnh.
+- Mã dựng `ghep-canh-ab`: `tach_canh.py` (bảng ảnh chọn cảnh), `cat_canh.py` (cắt, làm chậm, nối), `dung_ab.py` (dựng từ file cấu hình). Chỉ cần Python và FFmpeg.
+- Giọng ElevenLabs: tạo cả bài một lần rồi cắt theo khoảng lặng; chữ dùng DINRoundOT Bold, phụ đề câu dài tự ngắt 2 dòng.
+- Câu hỏi "Hình chính" có thêm lựa chọn E (ghép cảnh thực tế).
+
 ## 1.7 · 10/12/2026 · Màu P7 TH Pure, trang storyboard.html
 - Thêm phong cách **P7 TH Pure**: màu thuần thương hiệu TH lấy từ file EB Trình chiếu (xanh 00377B, vàng đồng 9B7734, xanh nhạt 88CCF0), có giao diện cho 7 khung dựng sẵn. Tổng 8 phong cách.
 - Bước Storyboard thành điểm duyệt riêng (DUYỆT 2): AI đưa **một trang `storyboard.html` đầy đủ** (ảnh từng cảnh, lời đọc, chữ trên màn hình, chuyển động) để người duyệt xem; đã ok thì đi tiếp. Thêm công cụ `make_storyboard.py` tạo trang này từ `shot-list.md`. Quy trình có 4 điểm duyệt (chế độ Kỹ: 6).
