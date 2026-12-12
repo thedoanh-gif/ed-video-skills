@@ -20,6 +20,7 @@ Mục tiêu: trong **một lượt hỏi** (tối đa hai nếu là series mới
    B. Quay màn hình hoặc phần mềm → screen + chú thích động
    C. Chỉ motion graphic, không có người
    D. Từ poster hoặc ảnh có sẵn
+   E. **Ghép cảnh thực tế** từ video có sẵn của công ty (link YouTube, file quay) + lời mới → A-roll + B-roll tròn. Hỏi thêm: link/file nguồn, quyền sử dụng, tổng thời lượng. Đọc `ghep-canh-thuc-te.md`
 3. **Giọng đọc** (chi tiết: `audio-sources.md` mục 1)
    A. Giọng có sẵn trong file quay
    B. File ghi âm riêng
