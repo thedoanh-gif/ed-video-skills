@@ -1,13 +1,13 @@
 ---
 name: ed-video-illustrate
-description: Thiết kế bộ hình minh họa và chuyển động cho từng ý của kịch bản video TH, sau khi có giọng đọc và trước khi dựng. Mỗi ý được minh họa bằng một CẢNH cụ thể (nhân vật đang nói chuyện, bong bóng thoại có lời thật, cửa sổ chat, bảng so sánh, đồng hồ đếm, vòng khoanh, dấu gạch, con trỏ...), không phải icon đứng cạnh một khối chữ. Dùng khối th-canvas của Series Kit.
+description: Thiết kế bộ hình minh họa và chuyển động cho từng ý của kịch bản video TH, sau khi duyệt kịch bản và trước khi tạo giọng, dựng. Mỗi ý được minh họa bằng một CẢNH cụ thể (nhân vật đang nói chuyện, bong bóng thoại có lời thật, cửa sổ chat, bảng so sánh, đồng hồ đếm, vòng khoanh, dấu gạch, con trỏ...), không phải icon đứng cạnh một khối chữ. Dùng khối th-canvas của Series Kit.
 ---
 
 # ED_Video Kit: Illustrate (minh họa trước, chuyển động sau)
 
 **Vấn đề skill này giải quyết.** Video chỉ có "khối chữ chạy vào + icon bên cạnh" là *thay đổi hình thức, không thay đổi bản chất*: người học chán sau 30 giây. Video mẫu (M1 "Càng làm nhiều, video của bạn càng chuyên nghiệp", M2, M3 trong `01_library` hoặc `...\06_ED\1. Video mẫu\`) làm ngược lại: mỗi ý được **diễn lại bằng một cảnh mô phỏng** (đồng hồ chạy khi nói "mười giây bằng một buổi chiều", năm thẻ vào lần lượt khi nói "stagger", năm khung lệch tông bị gạch khi nói "năm người lạ", ô nhập gõ chữ, con trỏ bấm nút Chạy, thanh tiến độ 118/200).
 
-**Vị trí trong quy trình:** sau bước 3 (giọng đọc + mốc từ) và **thay cho bước 4 shot list kiểu "chọn khung + điền chữ"**. Đầu ra là spec cảnh để dựng ở bước 6.
+**Vị trí trong quy trình:** sau bước 2 (kịch bản đã duyệt) và **thay cho bước 3 shot list kiểu "chọn khung + điền chữ"**; mốc giờ lúc này là ước lượng, căn lại theo giọng thật ở bước 4 (giọng chỉ tạo sau khi storyboard được duyệt). Đầu ra là spec cảnh để dựng ở bước 6.
 
 ## Đọc trước
 - `references/scene-vocabulary.md`: danh mục phần tử, mẫu bố cục, mẫu "ý → cảnh" cho kỹ năng mềm.
