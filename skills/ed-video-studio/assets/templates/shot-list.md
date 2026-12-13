@@ -1,6 +1,6 @@
 # SHOT LIST: <tên video>
 
-Nguồn thời gian: `audio/narration.words.json` | ƯỚC LƯỢNG (chưa có giọng)
+Nguồn thời gian: ƯỚC LƯỢNG (storyboard, chưa có giọng) | `audio/narration.words.json` (đã căn lại ở bước 4)
 Tổng: mm:ss · số shot: N · nhịp thay đổi hình trung bình: X lần/phút (chuẩn 8–10)
 
 ## Chương 1: <tên> (00:00–00:45)

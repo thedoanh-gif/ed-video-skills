@@ -8,8 +8,8 @@ Series Kit: <tên kit> · Cập nhật lần cuối: <ngày giờ>
 | 0 | Kiểm tra môi trường | ☐ | — | |
 | 1 | Brief | ☐ | brief.md | |
 | 2 | Kịch bản **[DUYỆT 1]** | ☐ | script.md | |
-| 3 | Giọng đọc + mốc từ | ☐ | audio/ | |
-| 4 | Storyboard **[DUYỆT 2]** | ☐ | shot-list.md, storyboard.html | |
+| 3 | Storyboard **[DUYỆT 2]** (mốc ước lượng) | ☐ | shot-list.md, storyboard.html | |
+| 4 | Giọng đọc + mốc từ, căn lại shot list | ☐ | audio/, shot-list.md | |
 | 5 | Pilot **[DUYỆT 3]** | ☐ | renders/pilot.mp4 | |
 | 6 | Dựng + cổng QC | ☐ | renders/chXX.mp4, build-log.md | |
 | 7 | Review (Phải sửa = 0) | ☐ | review/review-report.md | |
