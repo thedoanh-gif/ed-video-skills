@@ -5,7 +5,7 @@ description: 'Làm video motion graphic chuẩn TH trên HyperFrames từ input 
 
 # ED_Video Studio
 
-Skill điều phối (v1.8). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 3 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
+Skill điều phối (v1.9). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 4 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
 
 ## Khi bắt đầu: người dùng chọn phong cách và font
 Áp dụng cho mọi video **chưa có Series Kit đã chốt**. Làm trước khi viết brief và kịch bản.
@@ -69,8 +69,8 @@ Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập n
 | 0 | Kiểm tra môi trường | `scripts/doctor.py` | (in ra màn hình) | — |
 | 1 | Hỏi một lượt, viết brief | `references/01-intake.md` | `brief.md`, `PROGRESS.md` | — (duyệt chung ở bước 2) |
 | 2 | Kịch bản, brief 5 dòng đặt ở đầu | gọi skill `ed-video-script` | `script.md`, `script-voice.txt`, `script-display.txt` | **[DUYỆT 1: brief + kịch bản]** |
-| 3 | Giọng đọc → mốc từng từ | `references/voice-to-srt.md` | `audio/chXX.mp3`, `audio/*.words.json` | — |
-| 4 | **Storyboard**: shot list + ảnh từng cảnh, gộp thành một trang `storyboard.html` đầy đủ để xem | `references/04-shot-list.md` | `shot-list.md`, `storyboard/*.png`, **`storyboard.html`** | **[DUYỆT 2: xem storyboard]** |
+| 3 | **Storyboard**: shot list (mốc giây ước lượng theo tốc độ đọc) + ảnh từng cảnh, gộp thành một trang `storyboard.html` đầy đủ để xem | `references/04-shot-list.md` | `shot-list.md`, `storyboard/*.png`, **`storyboard.html`** | **[DUYỆT 2: xem storyboard]** |
+| 4 | Giọng đọc → mốc từng từ, rồi căn lại mốc giây trong `shot-list.md` theo giọng thật | `references/voice-to-srt.md`, `references/04-shot-list.md` mục 6 | `audio/chXX.mp3`, `audio/*.words.json`, `shot-list.md` (mốc thật) | — |
 | 5 | Pilot: dựng thật chương 1 (hoặc 30 giây đầu) | `references/05-pilot.md` | `renders/pilot.mp4` + `styleframes/*.png` | **[DUYỆT 3: hình + nhịp]** |
 | 6 | Dựng các chương còn lại, qua cổng QC | `references/06-build.md`, `references/motion-rules.md`, `references/quality-standards.md` | `hf/`, `renders/chXX.mp4`, `build-log.md` | — |
 | 7 | Review độc lập | gọi skill `ed-video-review` | `review/review-report.md` | — (phải đạt "Phải sửa = 0") |
@@ -78,18 +78,18 @@ Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập n
 
 Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123_coffee-monday-tap-03/`.
 
-**Vì sao có 4 điểm duyệt:** người dùng là CBNV, không phải đạo diễn, nên họ nhận xét tốt trên thứ nhìn được như thật. Storyboard là lần cuối họ nhìn toàn bộ cảnh (ảnh từng cảnh với nội dung thật, kèm lời đọc) trước khi dựng, và sửa ở đây rẻ hơn nhiều so với sửa sau khi dựng. AI đưa **một trang `storyboard.html` đầy đủ** để xem, kèm một lời nhắn ngắn; người duyệt đã ok thì đi tiếp, không hỏi thêm. Nhịp chuyển động thì duyệt trên pilot thật (DUYỆT 3). Brief được duyệt chung với kịch bản vì sai brief sẽ lộ ra ngay ở phần tóm tắt kịch bản.
+**Vì sao có 4 điểm duyệt:** người dùng là CBNV, không phải đạo diễn, nên họ nhận xét tốt trên thứ nhìn được như thật. Storyboard là lần cuối họ nhìn toàn bộ cảnh (ảnh từng cảnh với nội dung thật, kèm lời đọc) trước khi tạo giọng và dựng, và sửa ở đây rẻ hơn nhiều: chưa tốn công tạo giọng, chưa phải căn lại thời gian. AI đưa **một trang `storyboard.html` đầy đủ** để xem, kèm một lời nhắn ngắn; người duyệt đã ok thì đi tiếp, không hỏi thêm. Nhịp chuyển động thì duyệt trên pilot thật (DUYỆT 3). Brief được duyệt chung với kịch bản vì sai brief sẽ lộ ra ngay ở phần tóm tắt kịch bản.
 
 **Chế độ Kỹ** (khi người dùng nói "chế độ kỹ", hoặc là người quản kit, hoặc làm tập đầu của series mới): thêm **[DUYỆT brief]** riêng sau bước 1, và **[DUYỆT style frames]** (4–6 ảnh tĩnh, xem `05-pilot.md` mục 1) trước khi dựng pilot. Tổng 6 điểm duyệt.
 
-**Chuẩn chất lượng gốc:** `references/quality-standards.md` (bóc từ video mẫu M1): 5 nguyên tắc motion, spec cảnh 7 mục, bí kíp xem lại, 5 lỗi AI hay mắc. Đọc file này **trước bước 4** và áp dụng đến hết quy trình.
+**Chuẩn chất lượng gốc:** `references/quality-standards.md` (bóc từ video mẫu M1): 5 nguyên tắc motion, spec cảnh 7 mục, bí kíp xem lại, 5 lỗi AI hay mắc. Đọc file này **trước bước 3** và áp dụng đến hết quy trình.
 
-**Thứ tự vàng: giọng trước, hình sau.** Ngay khi kịch bản được duyệt, tạo hoặc lấy giọng đọc (bước 3). Mọi mốc thời gian của hình đều lấy từ giọng thật.
+**Thứ tự vàng: duyệt storyboard trước, tạo giọng sau, dựng theo giọng thật.** Storyboard (bước 3) dùng mốc giây ước lượng theo tốc độ đọc trong Series Kit (mặc định 180 từ/phút), đánh dấu `ƯỚC LƯỢNG`. Chỉ khi storyboard đã duyệt mới tạo hoặc lấy giọng đọc (bước 4): sửa lời, thêm bớt cảnh ở storyboard không phải tạo lại giọng (ElevenLabs tốn credit). Có giọng rồi thì căn lại mọi mốc theo giọng thật; **không dựng pilot hay render thật khi mốc còn là ước lượng**. Riêng video có giọng sẵn trong file quay (người thật nói trước camera) thì lấy mốc thật ngay từ bước 3.
 
 **Dựng từ khung cảnh có sẵn, không viết từ trang trắng.** Series Kit có thư mục `blocks/` (7 khung: title-card, big-number, three-points, compare, process-steps, key-message, cta-outro). Mỗi cảnh trong shot list chọn một khung rồi điền nội dung và mốc giây. Chỉ viết cảnh mới khi không khung nào phù hợp, và ghi rõ đó là loại cảnh mới (có thể đưa vào kit sau khi được duyệt).
 
 ### Nguyên tắc khi đi qua các bước
-- **Không nhảy bước.** Không tạo giọng khi kịch bản chưa duyệt, không dựng pilot khi storyboard chưa duyệt, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
+- **Không nhảy bước.** Không làm storyboard khi kịch bản chưa duyệt, không tạo giọng khi storyboard chưa duyệt, không dựng pilot khi chưa có giọng thật và mốc chưa căn lại, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
 - **Người dùng nói "làm luôn"**: vẫn giữ điểm duyệt **kịch bản**, **storyboard** (đưa `storyboard.html`) và **pilot**. Các điểm khác tự quyết và ghi giả định vào `brief.md`.
 - **Hỏi phong cách trước khi viết**: với video chưa có Series Kit đã chốt, hỏi **phong cách (TH, P1–P7), font (F1–F8), giọng đọc, nhạc** rồi mới viết brief và kịch bản, kể cả khi yêu cầu chỉ có một câu. Không tự quyết thay bốn mục này.
 - **Hỏi ít, hỏi đúng**: tối đa 3 câu một lượt (riêng lượt phong cách ở bước 1 gom thành một lượt chọn đáp án), ưu tiên câu hỏi chọn đáp án A/B/C. Series đã có kit thì không hỏi lại phần kỹ thuật (màu, giọng, nhạc).

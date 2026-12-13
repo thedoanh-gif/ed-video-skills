@@ -2,6 +2,12 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Dòng tiêu đề viết đúng dạng `## số bản · ngày · tên ngắn`: trang hướng dẫn và `cap-nhat.py` đọc từ đây.
 
+## 1.9 · 13/12/2026 · Duyệt storyboard trước khi tạo giọng
+- Đổi thứ tự: duyệt kịch bản → **làm và duyệt storyboard (bước 3, DUYỆT 2)** → mới tạo giọng đọc (bước 4). Sửa lời hay thêm bớt cảnh ở storyboard không phải tạo lại giọng (ElevenLabs tốn credit).
+- Storyboard dùng mốc giây ước lượng theo tốc độ đọc (mặc định 180 từ/phút). Có giọng rồi thì căn lại mọi mốc theo giọng thật trước khi dựng bản thử; không dựng khi mốc còn là ước lượng. Video có giọng sẵn trong file quay thì lấy mốc thật ngay.
+- Sửa theo: `SKILL.md`, `04-shot-list.md` (thêm mục 6 căn lại mốc), `05-pilot.md`, `quality-standards.md`, mẫu `progress.md` và `shot-list.md`, skill `ed-video-script` và `ed-video-illustrate`.
+- Trang hướng dẫn: thêm thẻ phong cách P7 TH Pure (có từ bản 1.7), quy trình 4 lần duyệt theo thứ tự mới.
+
 ## 1.8 · 12/12/2026 · Video ghép cảnh thực tế (A-roll + B-roll)
 - Dạng video mới **ghép cảnh thực tế**: cắt cảnh từ video có sẵn của công ty, thêm lời mới. A-roll chạy liền làm nền, B-roll hiện trong khối tròn mở từ tâm theo từng câu; các bước thu nhỏ bay lên thành hàng chấm tròn trên đầu khung; cảnh kết sáng toàn khung, không phủ đen.
 - Nguyên tắc chọn cảnh sạch: bỏ cảnh có chữ chèn, hiệu ứng, người đang nói, khung chuyển cảnh; xem 2 khung mỗi cảnh.
