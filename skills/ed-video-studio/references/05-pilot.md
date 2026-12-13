@@ -3,7 +3,7 @@
 Mục tiêu: trước khi dựng cả 5 phút, người dùng **xem một đoạn video thật** (chương 1, hoặc 30 giây đầu nếu chương 1 dài) ở chất lượng gần với bản cuối: đúng màu, font, khung cảnh, giọng, nhạc. Một lần duyệt này thay cho hai lần duyệt cũ (style frames + animatic khối màu), vì người không chuyên khó nhận xét nhịp trên hình giả.
 
 ## Đầu vào
-`script.md` đã duyệt, giọng đọc + `*.words.json` (bước 3), `shot-list.md` (bước 4), Series Kit (`frame.md`, `series-kit.md`, `blocks/`), Style Bible.
+`script.md` đã duyệt, `shot-list.md` đã duyệt storyboard (bước 3) và đã căn mốc theo giọng thật, giọng đọc + `*.words.json` (bước 4), Series Kit (`frame.md`, `series-kit.md`, `blocks/`), Style Bible.
 
 ## 1. (Chỉ ở chế độ Kỹ) Style frames trước
 Dựng 4–6 khung đại diện bằng chính các khung cảnh trong `blocks/` với nội dung thật, chụp bằng `<hf> snapshot --no-end --at <giây> -o styleframes/`, gửi duyệt. Chế độ mặc định bỏ qua mục này: ảnh tĩnh sẽ được chụp từ pilot ở mục 4.

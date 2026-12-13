@@ -1,10 +1,11 @@
-# Bước 4: Storyboard, shot list và trang storyboard.html
+# Bước 3: Storyboard, shot list và trang storyboard.html
 
-Mục tiêu: biến kịch bản thành một **timeline đủ chi tiết để dựng mà không phải đoán**, rồi đưa người duyệt **một trang `storyboard.html` đầy đủ** để xem trước khi dựng thật. Mỗi cảnh chọn một khung có sẵn trong `blocks/` của Series Kit rồi điền nội dung và mốc giây. Đây là **điểm duyệt 2**: người dùng không cần biết dựng phim, chỉ cần nhìn ảnh từng cảnh cùng lời đọc. Nhịp chuyển động vẫn duyệt trên pilot thật ở bước 5.
+Mục tiêu: biến kịch bản thành một **timeline đủ chi tiết để dựng mà không phải đoán**, rồi đưa người duyệt **một trang `storyboard.html` đầy đủ** để xem trước khi tạo giọng và dựng thật. Mỗi cảnh chọn một khung có sẵn trong `blocks/` của Series Kit rồi điền nội dung và mốc giây. Đây là **điểm duyệt 2**: người dùng không cần biết dựng phim, chỉ cần nhìn ảnh từng cảnh cùng lời đọc. Nhịp chuyển động vẫn duyệt trên pilot thật ở bước 5.
 
-## 1. Có mốc thời gian thật trước
-- Đã có giọng đọc (file ghi âm hoặc ElevenLabs) → chạy `voice-to-srt.md` để có `audio/narration.words.json`. Mọi mốc thời gian đều **lấy từ giọng thật**.
-- Chưa có giọng → ước lượng theo tốc độ đọc trong Series Kit (mặc định 180 từ/phút), đánh dấu `ƯỚC LƯỢNG` và căn lại khi có giọng. **Không render thật** khi các mốc còn là ước lượng.
+## 1. Mốc thời gian: ước lượng trước, căn lại sau
+- **Mặc định (chưa có giọng):** storyboard làm ngay sau khi duyệt kịch bản, giọng đọc chỉ tạo sau khi storyboard được duyệt (bước 4). Ước lượng mốc theo tốc độ đọc trong Series Kit (mặc định 180 từ/phút): giây của một từ ≈ số thứ tự của từ trong chương × 60 / tốc độ, cộng thêm 0,4 giây ở mỗi dấu chấm. Ghi `Nguồn thời gian: ƯỚC LƯỢNG` ở đầu `shot-list.md`.
+- **Giọng có sẵn** (người nói trong file quay, hoặc người dùng đã gửi file ghi âm): chạy `voice-to-srt.md` để có `audio/narration.words.json` và lấy mốc thật ngay.
+- **Không dựng pilot, không render thật** khi các mốc còn là ước lượng. Ảnh tĩnh của storyboard thì không cần mốc thật.
 
 ## 2. Viết `shot-list.md` (mẫu: `assets/templates/shot-list.md`)
 Mỗi dòng là một shot:
@@ -31,7 +32,7 @@ Shot dùng khung có sẵn thì khung đã lo phần nền, bố cục, easing; 
 - Lời và chữ không lặp nguyên văn nhau: lời giải thích, chữ chốt từ khóa.
 
 ## 3. Mốc giây cho biến `times`
-Mỗi khung có biến `times` (danh sách giây, tính từ đầu cảnh, ngăn bằng `|`). Lấy từ words.json: giây của từ khóa trừ giây bắt đầu cảnh. Ví dụ cảnh bắt đầu ở 42,0s, giọng đọc tới "thứ nhất" ở 43,1s, "thứ hai" ở 44,9s → `times` = `0.2|1.1|2.9`. Chữ hiện **cùng lúc hoặc trễ tối đa 0,2 giây** so với lời, không sớm hơn.
+Mỗi khung có biến `times` (danh sách giây, tính từ đầu cảnh, ngăn bằng `|`). Lấy từ words.json (khi còn ước lượng thì lấy từ mốc ước lượng ở mục 1): giây của từ khóa trừ giây bắt đầu cảnh. Ví dụ cảnh bắt đầu ở 42,0s, giọng đọc tới "thứ nhất" ở 43,1s, "thứ hai" ở 44,9s → `times` = `0.2|1.1|2.9`. Chữ hiện **cùng lúc hoặc trễ tối đa 0,2 giây** so với lời, không sớm hơn.
 
 ## 4. Danh sách việc người dùng cần làm
 Cuối `shot-list.md` liệt kê mọi asset có trạng thái "cần người dùng gửi", ví dụ logo PNG nền trong suốt, ảnh sản phẩm, file giọng ElevenLabs của chương 3.
@@ -47,5 +48,11 @@ Sửa ở storyboard rẻ hơn nhiều so với sửa sau khi dựng, nên ngư�
 4. **Người duyệt đã ok thì đi tiếp**, không hỏi thêm hay nhắc lại.
 5. **Có góp ý thì sửa:** cập nhật `shot-list.md`, dựng lại ảnh những cảnh đã đổi, chạy lại `make_storyboard.py`, gửi trang mới. Ghi cảnh nào đổi và vì sao vào `storyboard-feedback.md` để rút bài học vào nhật ký Series Kit.
 6. **Phản biện khi cần:** thay đổi làm vỡ luật nhịp (cảnh đứng yên quá 10 giây, chữ quá 8 từ, hai cảnh liền cùng một khung) thì nói thẳng và đề xuất cách khác, để người dùng quyết.
-7. **Đổi lời đọc** đã có giọng thì báo rõ phải tạo lại giọng của chương đó và căn lại mốc.
-8. Chỉ sang bước 5 khi người dùng đã ok storyboard.
+7. **Đổi lời đọc** khi giọng đã có sẵn (file quay, file ghi âm) thì báo rõ phải tạo lại hoặc thu lại giọng của chương đó.
+8. Chỉ sang bước 4 (tạo giọng) khi người dùng đã ok storyboard. Lời đọc đã duyệt trong storyboard là bản dùng để tạo giọng: cập nhật `script-voice.txt` và `script-display.txt` nếu lời có đổi trong lúc sửa storyboard.
+
+## 6. Sau khi có giọng: căn lại mốc (bước 4)
+1. Tạo hoặc lấy giọng theo `voice-to-srt.md` / `audio-sources.md` → `audio/*.words.json`.
+2. Tính lại cột `start–end` và biến `times` của mọi shot từ words.json (mục 3), đổi dòng đầu thành `Nguồn thời gian: audio/narration.words.json`.
+3. Nội dung cảnh đã duyệt giữ nguyên, không cần duyệt lại storyboard. Chỉ báo người dùng khi tổng thời lượng lệch quá 15% so với ước lượng, hoặc một cảnh dài quá 10 giây phải tách thêm cảnh.
+4. Xong thì sang bước 5 (pilot).

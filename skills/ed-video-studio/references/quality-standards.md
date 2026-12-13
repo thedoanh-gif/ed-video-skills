@@ -1,6 +1,6 @@
 # Chuẩn chất lượng: bóc từ video mẫu M1 "Càng Làm Nhiều, Video Của Bạn Càng Chuyên Nghiệp"
 
-M1 là một bài giảng về motion "nghiệp dư vs đẳng cấp" khi làm cùng AI. Dưới đây là toàn bộ chuẩn rút ra từ video, diễn đạt lại và chuyển thành luật cho skill. File này được dùng ở bước 4–7 và là căn cứ của ed-video-review.
+M1 là một bài giảng về motion "nghiệp dư vs đẳng cấp" khi làm cùng AI. Dưới đây là toàn bộ chuẩn rút ra từ video, diễn đạt lại và chuyển thành luật cho skill. File này được dùng ở bước 3–7 và là căn cứ của ed-video-review.
 
 ---
 
@@ -18,7 +18,7 @@ Giao việc chung chung ("làm cho tôi một intro") thì AI trả về lựa c
 ### 2. Timing & stagger: lần lượt, không ùa ra
 - **Cùng một lúc ✗ → lần lượt, cách nhau ~0,1 giây ✓.**
 - **Nhịp hình = nhịp lời.** Mỗi phần tử vào đúng lúc giọng nói tới nó. Sớm ✗, muộn ✗.
-- Quy trình bắt buộc: **Thu giọng → lấy mốc từng từ (file .srt hoặc words.json) → AI dựng hình theo mốc**. Không dựng hình trước rồi mới ghép giọng.
+- Quy trình bắt buộc: **Thu giọng → lấy mốc từng từ (file .srt hoặc words.json) → AI dựng hình theo mốc**. Không dựng hình trước rồi mới ghép giọng. (Ảnh tĩnh storyboard duyệt trước khi có giọng không tính là dựng: pilot và bản dựng luôn theo mốc giọng thật.)
 
 ### 3. Một điểm nhìn: mỗi khung hình chỉ một trọng tâm
 - Trọng tâm là thứ **to nhất, sáng nhất, ở vị trí đắc địa nhất**. Phần còn lại lùi xuống (mờ, nhỏ, trung tính).
@@ -66,8 +66,8 @@ Giao việc chung chung ("làm cho tôi một intro") thì AI trả về lựa c
 | M1 | ed-video-studio |
 |---|---|
 | 1. Kịch bản | Bước 2 |
-| 2. Giọng đọc → mốc từng từ | **Bước 3: tạo giọng ngay sau khi duyệt kịch bản** |
-| 3. Phân cảnh (ý chính + hình) | Bước 4 (shot list) |
+| 2. Giọng đọc → mốc từng từ | **Bước 4: tạo giọng sau khi duyệt storyboard**, rồi căn lại mốc |
+| 3. Phân cảnh (ý chính + hình) | Bước 3 (storyboard, mốc ước lượng; làm trước giọng để sửa lời không phải tạo lại giọng) |
 | 4. Design system (DESIGN.md) | Series Kit `frame.md` + `blocks/` + style frames chụp từ pilot (bước 5) |
 | 5. Dựng từng cảnh (cảnh một, rồi cảnh hai) | Bước 5, dựng và kiểm từng chương |
 | 6. Xem & sửa (góp ý, tinh chỉnh) → Render | Bước 6–7 |
