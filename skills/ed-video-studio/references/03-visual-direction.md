@@ -29,7 +29,7 @@ Có loại cảnh nào chưa có trong kit thì đề xuất thêm, và **ghi r�
 
 ### 2. Vẽ style frames
 - Dựng 4–6 khung hình đại diện **bằng chính HTML/CSS sẽ dùng để render**, không vẽ minh họa riêng. Nên chọn: `title`, `talking` hoặc `point`, `list` hoặc `flow`, `data`, `outro`.
-- Chụp ảnh tĩnh ở đúng kích thước xuất (1920×1080 hoặc 1080×1920) bằng `npx hyperframes snapshot` → lưu `styleframes/01_title.png`…
+- Chụp ảnh tĩnh ở đúng kích thước xuất (1920×1080 hoặc 1080×1920) bằng `<hf> snapshot` → lưu `styleframes/01_title.png`…
 - Dùng nội dung thật trong kịch bản, không dùng chữ giả (lorem ipsum).
 
 ### 3. Viết `visual-direction.md`

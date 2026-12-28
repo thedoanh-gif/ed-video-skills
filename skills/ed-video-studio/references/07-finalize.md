@@ -1,3 +1,5 @@
+> **File cũ, không dùng.** Bản đang dùng: `08-finalize.md`. Nội dung dưới đây chỉ giữ để tra lại.
+
 # Bước 7: Hoàn thiện
 
 ## 1. Sửa theo review

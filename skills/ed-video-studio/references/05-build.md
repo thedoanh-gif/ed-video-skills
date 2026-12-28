@@ -1,3 +1,5 @@
+> **File cũ, không dùng.** Bản đang dùng: `06-build.md`. Nội dung dưới đây chỉ giữ để tra lại.
+
 # Bước 5: Dựng & ghép (HyperFrames)
 
 **Đọc `/hyperframes` trước.** File này chỉ nói cách áp quy trình TH lên HyperFrames. Phần cú pháp và luật render nằm trong skill gốc của HyperFrames. Nếu hai bên khác nhau thì theo HyperFrames.
