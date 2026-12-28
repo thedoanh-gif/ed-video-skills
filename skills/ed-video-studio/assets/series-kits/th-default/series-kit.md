@@ -51,7 +51,7 @@ Chỉ dùng các kiểu dưới đây (xem thông số chi tiết trong `referen
 1. **Vào cảnh**: mờ dần + nâng 24px + phóng 0.96→1, `power3.out`, 0.5s
 2. **Dựng danh sách**: lệch nhau 0.12s mỗi mục
 3. **Nhấn**: gạch chân vàng chạy từ trái sang phải 0.4s, hoặc khoanh tròn nét vẽ tay
-4. **Số liệu**: đếm lên 1.2s, `power2.out`, con số dừng lại có nảy nhẹ
+4. **Số liệu**: đếm lên 1.2s, `power2.out`, con số dừng hẳn, không nảy
 5. **Đi sâu**: phóng camera từ khung tổng vào một chi tiết, 0.8s, `power2.inOut`
 6. **Ra cảnh**: nhanh hơn lúc vào (0.3s), mờ dần + hạ 12px
 7. **Thở**: phần tử đứng yên lắc lư rất nhẹ (±2px, chu kỳ 4s)
