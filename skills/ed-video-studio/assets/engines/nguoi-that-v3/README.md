@@ -22,4 +22,4 @@ Mã dựng video **người nói trước camera + minh họa**, xen kẽ 3 ki�
 - Mọi phần tử là `div.el` (mặc định `opacity:0`) trong `#stage`; chỉ nền, video, nhạc là `clip` của HyperFrames.
 - `IN`/`OUT` đặt `x,y` về 0: phần tử cần di chuyển sau đó thì đặt vị trí bằng `left/top`, rồi tween `x,y` là độ lệch.
 - Khung người: `#fw` dùng `clip-path: inset(...)`, video bên trong 1920×1280 thu/dịch bằng `x,y,scale` (transformOrigin 0 0).
-- Ảnh Icons8 miễn phí ~450px: để ở cỡ 280–470px cao.
+- Ảnh Icons8 miễn phí ~450px: phóng quá 1,5 lần sẽ mờ; bộ hình và cỡ chọn theo `ed-video-illustrate/references/hinh-minh-hoa.md`.
