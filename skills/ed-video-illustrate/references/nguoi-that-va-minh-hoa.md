@@ -48,7 +48,7 @@ Tiêu chuẩn của cảnh người nói và ba cách A, B, C: `canh-1-nguoi-noi
 2. Sửa điểm cắt bằng `snap_cuts.py`, kiểm lại bằng nhận dạng giọng.
 3. Chọn bộ Icons8, tải hình cho 40 giây đầu.
 4. Dựng thử 40–45 giây (đủ cả 3 kiểu khung) → gửi duyệt.
-5. Duyệt xong mới tải hình phần còn lại và dựng cả video. `npx hyperframes check` (0 lỗi) + `snapshot --at ...` 25–30 khung để soát chồng lấn; xem thêm 10 khung/giây ở 2–3 chỗ chuyển cảnh trên bản render để kiểm độ mượt.
+5. Duyệt xong mới tải hình phần còn lại và dựng cả video. `<hf> check` (`<hf>`: bản ghim, xem `ed-video-studio/SKILL.md`) (0 lỗi) + `snapshot --at ...` 25–30 khung để soát chồng lấn; xem thêm 10 khung/giây ở 2–3 chỗ chuyển cảnh trên bản render để kiểm độ mượt.
 6. Đóng gói bản xem: MP4 nén (`crf 24`, `+faststart`), phụ đề SRT rời, file ghi chú có mục lục theo phút:giây.
 
 ## 7. Lỗi đã gặp, đừng lặp lại
