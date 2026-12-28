@@ -13,6 +13,7 @@ Mỗi bản một mục, bản mới nhất ở trên. Dòng tiêu đề viết 
 - Trang `storyboard.html` hiện bảng quy ước, bảng hình, bảng ký hiệu, bản đồ nhịp; hỗ trợ khổ dọc khi ghi `Khổ: 9:16`. Shot list cũ vẫn dùng được.
 - Bỏ luật trái nhau: không nảy ở mọi chỗ; đồ họa không đứng yên hoàn toàn quá 3 giây và không quá 10 giây thiếu điều mới; cho cắt thẳng với cảnh quay thật, chuỗi hành động, hai ý đối lập.
 - Rubric review chấm theo loại cảnh, tổng 100 điểm. Điểm bản cũ không so trực tiếp được.
+- **Chỉnh cho Claude Opus 5.6:** làm liền mạch giữa các điểm duyệt, yêu cầu hình chỉn chu trước khi gửi, số tính bằng lệnh, lệnh lâu thì chạy nền. Mọi chỗ gọi HyperFrames dùng bản đã ghim; hai file hướng dẫn cũ được ghi rõ là không dùng.
 - Không đổi: cách viết kịch bản. Chưa chạy trọn trên một video thật; các mốc số là mốc tạm.
 
 ## 1.9 · 13/12/2026 · Duyệt storyboard trước khi tạo giọng

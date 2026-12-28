@@ -92,6 +92,10 @@ Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123
 
 ### Nguyên tắc khi đi qua các bước
 - **Không nhảy bước.** Không làm storyboard khi kịch bản chưa duyệt, không tạo giọng khi storyboard chưa duyệt, không dựng pilot khi chưa có giọng thật và mốc chưa căn lại, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
+- **Giữa hai điểm duyệt thì làm liền mạch.** Việc nhỏ, sửa lại được thì tự quyết, làm tiếp và báo sau; không dừng để hỏi thêm. Chỉ hỏi khi gặp thứ người dùng phải quyết (thiếu dữ kiện, tốn tiền, đổi điều đã duyệt, việc khó hoàn tác). Các điểm **[DUYỆT]** thì luôn dừng chờ.
+- **Làm hình cho đẹp, không dừng ở mức đúng luật.** Storyboard, pilot và cảnh dựng mới phải chỉn chu như bản sẽ phát: bố cục có chủ đích, có lớp trước sau, chi tiết riêng của nội dung. Xem lại ảnh đã chụp và nâng các cảnh còn đơn giản, sơ sài trước khi gửi. Đẹp hơn không có nghĩa là thêm đồ: vẫn giữ một điểm nhìn và đủ thời gian để xem.
+- **Số thì tính bằng lệnh, không ước chừng**: đếm số từ, quy ra thời lượng, cộng mốc giây, tính phần trăm.
+- **Lệnh lâu (render, `check` cả video, tạo giọng cả bài)**: báo trước một câu, chạy nền nếu công cụ cho phép; khi đang sửa thì chỉ chạy đoạn vừa sửa, cuối cùng vẫn chạy đủ một lần.
 - **Người dùng nói "làm luôn"**: vẫn giữ điểm duyệt **kịch bản**, **storyboard** (đưa `storyboard.html`) và **pilot**. Các điểm khác tự quyết và ghi giả định vào `brief.md`.
 - **Hỏi phong cách trước khi viết**: với video chưa có Series Kit đã chốt, hỏi **phong cách (TH, P1–P7), font (F1–F8), giọng đọc, nhạc** rồi mới viết brief và kịch bản, kể cả khi yêu cầu chỉ có một câu. Không tự quyết thay bốn mục này.
 - **Hỏi ít, hỏi đúng**: tối đa 3 câu một lượt (riêng lượt phong cách ở bước 1 gom thành một lượt chọn đáp án), ưu tiên câu hỏi chọn đáp án A/B/C. Series đã có kit thì không hỏi lại phần kỹ thuật (màu, giọng, nhạc).
