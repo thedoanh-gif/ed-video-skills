@@ -1,53 +1,84 @@
 ---
 name: ed-video-illustrate
-description: Thiết kế bộ hình minh họa và chuyển động cho từng ý của kịch bản video TH, sau khi duyệt kịch bản và trước khi tạo giọng, dựng. Mỗi ý được minh họa bằng một CẢNH cụ thể (nhân vật đang nói chuyện, bong bóng thoại có lời thật, cửa sổ chat, bảng so sánh, đồng hồ đếm, vòng khoanh, dấu gạch, con trỏ...), không phải icon đứng cạnh một khối chữ. Dùng khối th-canvas của Series Kit.
+description: Làm storyboard cho video TH sau khi duyệt kịch bản và trước khi tạo giọng, dựng. Xếp từng cảnh vào 5 loại (người nói, nhân vật tương tác, bối cảnh, màn hình và tài liệu, đồ họa giải thích), chọn quay thật, 2D hay 3D, áp tiêu chuẩn riêng của từng loại, lập quy ước hình, bản đồ nhịp, màn mốc và chuyển cảnh. Dùng cả khi chỉ cần góp ý, sửa hoặc chấm storyboard, và cho video dọc TikTok, Reels, Shorts.
 ---
 
-# ED_Video Kit: Illustrate (minh họa trước, chuyển động sau)
+# ED_Video Kit: Storyboard
 
-**Vấn đề skill này giải quyết.** Video chỉ có "khối chữ chạy vào + icon bên cạnh" là *thay đổi hình thức, không thay đổi bản chất*: người học chán sau 30 giây. Video mẫu (M1 "Càng làm nhiều, video của bạn càng chuyên nghiệp", M2, M3 trong `01_library` hoặc `...\06_ED\1. Video mẫu\`) làm ngược lại: mỗi ý được **diễn lại bằng một cảnh mô phỏng** (đồng hồ chạy khi nói "mười giây bằng một buổi chiều", năm thẻ vào lần lượt khi nói "stagger", năm khung lệch tông bị gạch khi nói "năm người lạ", ô nhập gõ chữ, con trỏ bấm nút Chạy, thanh tiến độ 118/200).
+**Ý chính:** một video là sự kết hợp của nhiều loại cảnh, nên **tiêu chuẩn gắn với từng cảnh, không gắn với cả video**. Nội dung quyết định khi nào đổi cảnh; vai trò của ý quyết định đổi sang gì.
 
-**Vị trí trong quy trình:** sau bước 2 (kịch bản đã duyệt) và **thay cho bước 3 shot list kiểu "chọn khung + điền chữ"**; mốc giờ lúc này là ước lượng, căn lại theo giọng thật ở bước 4 (giọng chỉ tạo sau khi storyboard được duyệt). Đầu ra là spec cảnh để dựng ở bước 6.
+**Mục tiêu:** cuốn hút mà không rối, không chuyển quá nhiều, đồng bộ từ đầu tới cuối, có nhịp theo nội dung.
 
-## Đọc trước
-- `references/scene-vocabulary.md`: danh mục phần tử, mẫu bố cục, mẫu "ý → cảnh" cho kỹ năng mềm.
-- `references/dsl.md`: cách mô tả cảnh (JSON/Python) cho khối `th-canvas` và cách neo giờ vào theo từng từ trong lời đọc.
-- Bắt buộc **xem lại video mẫu** (trích `fps=1/2,tile=4x5`) trước khi thiết kế, và xem lại khi review. Muốn học **chuyển động** thì phải xem 5–8 khung/giây ở các chỗ chuyển cảnh; ảnh tĩnh rải rác chỉ cho thấy bố cục.
-- **Video người thật + minh họa** (người nói trước camera): đọc `references/nguoi-that-va-minh-hoa.md` (chuẩn đã duyệt: 3 kiểu khung xen kẽ, chuyển động liền mạch, bộ Icons8 Notion Line Art, cắt tiếng không rơi chữ) và dùng mã mẫu `ed-video-studio/assets/engines/nguoi-that-v3/`.
+**Vị trí:** bước 3 của `ed-video-studio`. Skill này lo *cảnh gì, đạt chuẩn nào, nối ra sao*. Cách ghi `shot-list.md`, mốc giây, trang `storyboard.html` và điểm duyệt nằm ở `ed-video-studio/references/04-shot-list.md`.
 
-## Nguyên tắc ưu tiên (người dùng đã chốt)
-- **Nội dung hiện ra là chính, nhân vật là phụ.** Làm cảnh bằng box chữ, khung chat, bong bóng, thẻ so sánh, số đếm, thanh, dấu khoanh/gạch, con trỏ. Nhân vật chỉ làm điểm nhấn nhỏ khi thật sự cần; không đầu tư tạo bộ nhân vật riêng (tốn thời gian, ít giá trị).
-- **Không vẽ bộ phận cơ thể bằng code** (tai, mắt...): trông xấu. Dùng biểu tượng sạch (tai nghe, mục tiêu, micro) hoặc chữ.
-- Nếu cần nhân vật, dùng ảnh minh họa có sẵn do người dùng cung cấp (cắt theo tư thế, đổi tư thế theo lời, kind `pose`), hoặc **một bộ minh họa Icons8 cùng phong cách** cho cả video (mặc định: Notion Line Art, PNG standard miễn phí, không đóng dấu); không dùng nhân vật vẽ bằng code.
-- **Chuyển động tiết chế**: vào bằng mờ + trượt nhẹ, thoát êm, không cắt cảnh; không `bounce`/`elastic`/rung/nhún lặp (người dùng chê "giật").
+**Không thuộc skill này:** mục đích, mạch chuyện, lời đọc, kiểu dẫn chuyện (`ed-video-script`). Thấy kịch bản chưa ổn thì nói rõ chỗ nào và quay lại bước 2, không dùng hình để che lời yếu.
 
-## Hai cổng bắt buộc (đọc `references/brief-and-motion-templates.md`)
-- **Cổng A, Brief minh họa cho TỪNG nhịp ý**: ẩn dụ hình, nhân vật + tư thế + biểu cảm, đạo cụ và nghĩa của chúng, chữ nguyên văn. Hình phải được đầu tư riêng cho nội dung từng phần nhưng cùng một bộ phong cách; ưu tiên bộ minh họa có sẵn/hình do người dùng cung cấp, vẽ bằng code chỉ cho đạo cụ đơn giản.
-- **Cổng B, Motion script chi tiết cho từng nhịp**: bảng mốc giờ theo từ · đối tượng · chuyển động · thời lượng · easing · trạng thái cuối · lý do; đủ 4 lớp (vào, hành động theo lời, nhấn mạnh, nền sống). Một dòng "hiện ra" không phải là motion script.
-Chưa qua hai cổng thì không viết spec cảnh. Gửi duyệt một **bản thử 30 giây** trước khi dựng cả video.
+## Năm loại cảnh
+Hỏi: **người xem cần nhìn thứ gì nhất lúc này?**
 
-## Quy trình 5 bước
-1. **Chẻ kịch bản thành "nhịp ý"**: mỗi câu/cụm có một ý riêng. Với từng nhịp ghi 3 dòng: *Ý là gì* · *Cảnh nào kể ý đó* · *Từ khóa trong lời đọc làm mốc vào*, rồi làm Cổng A và Cổng B.
-2. **Chọn "cảnh kể chuyện" cho từng nhịp** theo bảng ý → cảnh (mục 2 của `scene-vocabulary.md`). Luật cứng:
-   - Mỗi nhịp phải trả lời được: *tắt tiếng đi, người xem có đoán ra ý không?*
-   - **Hiện nội dung thật**: nói về câu hỏi thì cảnh có đúng câu hỏi đó trong bong bóng/khung chat; nói về hai người thì có hai nhân vật với lời thoại; nói về con số thì có số đếm lên. Không dùng icon để "tượng trưng".
-   - **Không lặp khuôn**: không quá 2 cảnh liên tiếp cùng bố cục (chữ trái / hình phải là bố cục bị cấm làm mặc định). Xoay giữa: hai nhân vật + bong bóng · chia đôi ✕/✓ · cửa sổ giao diện · lưới thẻ · số lớn + đồng hồ · sơ đồ vòng · ảnh điện thoại · bảng so sánh.
-   - **Có hành động**: mỗi cảnh có ít nhất một thứ đang đổi trạng thái theo lời (laptop gập lại, kim đồng hồ quay, gõ chữ, thanh đầy lên, bị gạch, được khoanh, dấu ✓ vẽ ra, con trỏ bấm).
-   - **Nhấn mạnh có chủ đích**: mỗi cảnh có một khoảnh khắc "chốt" (khoanh/gạch/stamp/số nhảy) ngay khi từ khóa được nói.
-3. **Vẽ bộ hình trước** (không kèm chuyển động): liệt kê các "đạo cụ" cần cho cả video (nhân vật, bong bóng, cửa sổ, thẻ, icon, UI) và kiểm tra khối `th-canvas` có đủ không. Thiếu thì bổ sung vào khối rồi mới viết cảnh (ghi vào `scene-vocabulary.md` để dùng lại cho tập sau).
-4. **Viết spec cảnh** (`references/dsl.md`): tọa độ trên khung 1920×1080, giờ vào neo vào từ khóa (`A("laptop")`), tối thiểu 6–10 phần tử mỗi cảnh dài trên 8 giây, và **không cảnh nào đứng yên quá 3 giây** (có phần tử mới, đổi trạng thái hoặc chuyển động nhịp thở).
-5. **Tự kiểm với video mẫu** trước khi gửi: lấy 20 khung đều của cảnh dài nhất, đặt cạnh khung mẫu; trả lời 4 câu: có *hiện nội dung thật* không? có *hành động* không? có *đổi khuôn* không? có *nhấn mạnh* theo từ khóa không? Câu nào "không" thì sửa tiếp.
+| Loại | Người xem nhìn | Tiêu chuẩn |
+|---|---|---|
+| **1. Người nói với người xem** | Người đang nói với mình | `references/canh-1-nguoi-noi.md` |
+| **2. Nhân vật tương tác** | Ai đó đang làm, phản ứng với người, bối cảnh, đồ vật | `references/canh-2-nhan-vat.md` |
+| **3. Bối cảnh, đồ vật, hoạt động** | Nơi chốn, đồ vật, việc đang diễn ra | `references/canh-3-boi-canh.md` |
+| **4. Màn hình và tài liệu** | Phần mềm, chat, website, dashboard, giấy tờ cần đọc | `references/canh-4-man-hinh-tai-lieu.md` |
+| **5. Đồ họa giải thích** | Chữ, biểu đồ, sơ đồ, icon, thẻ số liệu | `references/canh-5-do-hoa.md` |
 
-## Nhân vật & màu
-- Bộ nhân vật mặc định của khối `th-canvas`: 6 người (`a`..`f`) khác áo/tóc, có tay (`pose`: rest/up/chin/hold/point), mặt (`smile/sad/flat/o/think`), mắt chớp, miệng mấp máy đúng khoảng đang nói (`talk`), gật đầu (`nod`). Một series dùng **cùng nhóm nhân vật** để người xem nhận ra.
-- Màu chỉ lấy từ palette TH (xanh navy/xanh dương/vàng đồng/mint/hồng blush). Mỗi **phần** của video có một màu nhấn riêng (như mỗi chương của M1 có tông riêng): ví dụ phần 1 vàng, phần 2 xanh trời, phần 3 mint, phần 4 hồng. Thẻ giấy: viền ink 3px, bóng 6px, bo 14.
-- Chữ trên cảnh ≥ 28px (tốt hơn ≥ 36px); số/từ khóa ≥ 60px.
+Khi phân vân:
+| Phân vân | Cách chọn |
+|---|---|
+| 1 hay 2 | Nói với người xem: 1. Nói với người trong cảnh: 2 |
+| 2 hay 3 | Có nhân vật để theo dõi: 2. Không có: 3 |
+| 3 hay 4 | Cần đọc nội dung: 4. Chỉ cần thấy là có: 3 |
+| 4 hay 5 | Giao diện, giấy tờ cần đọc hoặc làm theo: 4. Hình làm ra để giải thích: 5 |
+| Nghe người nói nhưng thấy thứ khác | Xếp theo hình đang thấy |
+| Khung chia đôi | Xếp theo phần lời đang nói tới |
+
+**Lời người nói có ba cách biểu diễn:** A. hình chèn cùng khung (bên cạnh, khoảng trống, sau lưng, theo tay chỉ) · B. màn riêng 2D hoặc 3D · C. nhân vật diễn lại chuyện đang kể, có bối cảnh riêng. Chi tiết ở `canh-1-nguoi-noi.md`.
+
+**Mỗi cảnh ghi thêm cách thể hiện:** quay thật, 2D hoặc 3D (`references/cach-the-hien.md`).
+
+Kịch bản đang ghi `title`, `point`, `list`, `data`... thì đó là **khung dựng sẵn**, không phải loại cảnh. Hầu hết là loại 5; `talking` là loại 1, `screen` là loại 4.
+
+## Quy trình
+1. **Chia kịch bản thành ý.** Mỗi ý ghi: ý là gì, vai trò (câu hỏi, số liệu, kể chuyện, chốt ý...), từ khóa làm mốc.
+2. **Xếp loại và chọn cách thể hiện** cho từng cảnh. Mỗi ý khó hoặc quan trọng thì nghĩ 2–3 cách rồi chọn, ghi lý do một dòng. Chỉ mở file tiêu chuẩn của các loại có trong video.
+3. **Lập bảng quy ước hình:** cùng vai trò thì cùng cách thể hiện, giữ tới hết video (`references/nhip-va-man-moc.md` mục 1). Có icon hoặc hình minh họa thì **tự đánh giá các bộ miễn phí theo tiêu chuẩn icon, chọn bộ phù hợp nhất và hoàn thiện luôn** hình cùng bảng hình cho mọi cảnh; người dùng nói trước bộ nào thì theo bộ đó, xem xong muốn đổi thì đổi cả bộ (`references/hinh-minh-hoa.md` mục 7 và 9). Ký hiệu dùng chung (mũi tên, khoanh, gạch chân, đúng, sai) thì **đề xuất luôn trên storyboard, không hỏi** (mục 8).
+4. **Chọn màn mốc** nếu video có nhiều phần lớn: màn giới thiệu phần, bản đồ các mốc có chuyển động, hoặc màn chốt đặc trưng (mục 5 cùng file).
+5. **Lập bản đồ nhịp:** mức 1–3, đổi lớn hay nhỏ, giữ lại gì (mục 7 cùng file). Chọn kiểu chuyển theo **quan hệ giữa hai ý** (`references/chuyen-canh.md`).
+6. **Thiết kế từng cảnh** theo tiêu chuẩn của loại:
+   - Loại 5 và loại 2 dạng 2D: viết brief hình và motion script (`references/brief-and-motion-templates.md`). Ý tưởng hình: `references/scene-vocabulary.md`. Khối `th-canvas`: `references/dsl.md`.
+   - Loại 1 quay thật: `references/nguoi-that-va-minh-hoa.md`.
+   - 3D: danh sách vật và ảnh tĩnh từng cảnh trước khi cho chuyển động.
+   - Phải quay mới: giao danh sách cảnh quay, chỗ nối, người và địa điểm cần chuẩn bị.
+7. **Ghi `shot-list.md`**, dựng ảnh từng cảnh, tạo `storyboard.html`, tự chấm theo `references/cham-storyboard.md`, sửa rồi gửi duyệt.
+
+**Video dọc** (TikTok, Reels, Shorts): đọc thêm `references/video-doc.md`. File này thắng khi trái với các file khác.
+
+## Luật chung cho mọi cảnh
+- **Đổi lớn khi đổi ý, đổi nhỏ trong cùng một ý.** Chưa hết ý thì chưa đổi loại cảnh, trừ khi có lý do ghi ra được.
+- **Mỗi lần đổi lớn giữ lại ít nhất hai** trong năm thứ: lời đang chạy, màu chủ đạo, một vật đang có, chỗ mắt đang nhìn, hướng chuyển động.
+- **Mỗi lúc một điểm nhìn**, một chuyển động chính. Lời khó thì hình đơn giản.
+- **Đủ thời gian để xem:** mỗi thứ cần hiểu khoảng 1 giây; quá dày thì bớt, không thu nhỏ chữ (`references/nhip-va-man-moc.md` mục 6).
+- **Hiện nội dung thật:** câu thoại thật, số thật, giao diện thật. Không dùng icon chung chung để tượng trưng, không chép lời đọc lên hình.
+- **Chuyển động vào êm, dừng hẳn.** Không nảy, không rung, không nhún lặp (người dùng chê "giật").
+- **Chữ** tối thiểu 28px, nên từ 36px; từ khóa từ 60px (khung 1920×1080). Đọc được trên điện thoại.
+- **Không vẽ người hay bộ phận cơ thể bằng code** trong hình 2D.
+- Màu, font, bo góc, bóng theo Series Kit.
+- **Icon và hình minh họa:** sinh động, hiện đại, đồng bộ, có mục đích, đa dạng. Khóa kiểu vẽ, đổi điều hình đang làm (`references/hinh-minh-hoa.md`).
 
 ## Gửi duyệt
-Đưa **một trang `storyboard.html` đầy đủ** (ảnh từng cảnh, lời đọc, chữ trên màn hình, chuyển động) để người duyệt xem, tạo bằng `ed-video-studio/scripts/make_storyboard.py`, kèm một lời nhắn ngắn. Họ đã ok thì đi tiếp; có góp ý theo mã cảnh thì sửa và đưa lại trang mới.
+Gửi một trang `storyboard.html` đủ mọi cảnh, đầu trang có bảng quy ước hình, bảng hình, bảng ký hiệu và bản đồ nhịp, kèm một lời nhắn ngắn. Người duyệt ok thì đi tiếp. Có góp ý thì sửa theo mã cảnh. Góp ý làm rối nhịp hoặc hỏng tiêu chuẩn thì nói thẳng, đề xuất cách khác, để họ quyết.
 
-## Lỗi hay gặp (đã xảy ra, tập đầu của series Kỹ năng giao tiếp)
-- Giữ nguyên khuôn chữ trái + icon phải, chỉ thêm animation → người dùng nhận xét ngay là "chỉ đổi hình thức".
-- Dùng nth lớn (`A("Câu", 2, ...)`) làm mốc: khi từ lặp lại, mốc nhảy sang đoạn sau. Dùng `after` đủ gần và `nth=1`; build phải in cảnh báo mốc trễ.
-- Cảnh liệt kê 4 ý đứng yên 10 giây sau khi ý cuối hiện ra: thêm hành động hoặc tách cảnh.
-- Tiêu đề chương dài bị icon lớn đè: giới hạn bề rộng chữ, đặt icon xa lề phải.
+## Độ chắc của các luật
+Cột "Nguồn" trong các file: **ED** là luật đã dùng; **Theo video…** rút từ video đã làm; **Mới** là chưa thử trên video thật. Luật "Mới" không hợp với cảnh cụ thể thì được làm khác, ghi lý do vào `storyboard-feedback.md` để chỉnh lại skill.
+
+## Lỗi đã gặp
+- Khối chữ chạy vào kèm icon cho mọi cảnh: bị chê "chỉ đổi hình thức".
+- Nhân vật vẽ bằng code: thô, trẻ con.
+- Icon sơ sài, không đồng bộ: cùng bộ nhưng nét dày mỏng khác nhau, lẫn đồ vật vẽ bằng code.
+- Nảy, rung, nhún liên tục: "giật".
+- Đoán chuyển động của video mẫu từ ảnh rời. Phải xem 5–8 khung mỗi giây ở chỗ chuyển.
+- Cảnh 2,2 giây chứa tám món đồ, tờ danh sách và nhân vật: từng mục đều đúng luật chữ nhưng không ai xem kịp.
+- Chữ sau lưng nhìn ổn ở một khung, thử cả đoạn mới thấy đầu che chữ.
+- Cảnh liệt kê đứng yên sau khi ý cuối hiện ra: thêm đổi nhỏ hoặc tách cảnh.
