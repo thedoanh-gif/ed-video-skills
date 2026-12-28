@@ -35,6 +35,7 @@ Giao việc chung chung ("làm cho tôi một intro") thì AI trả về lựa c
   1. **Con số phóng lớn**: thẻ số liệu trong cảnh trước phóng to thành cảnh sau
   2. **Icon mở bung**: một icon hoặc khung điện thoại phóng to tới khi màn hình của nó thành bối cảnh mới
   3. **Góc máy lướt sang**: camera trượt ngang sang vùng nội dung kế bên
+- Chọn kiểu theo quan hệ giữa hai ý, đủ bảng ở `ed-video-illustrate/references/chuyen-canh.md`.
 - Kết quả cần đạt: **câu chuyện trôi chảy**. Mô tả chuyển cảnh bằng **logic thị giác** ("khung điện thoại phóng to dần cho tới khi màn hình của nó trở thành bối cảnh"), không chỉ ghi tên hiệu ứng.
 
 ## C. Giao việc: câu lệnh tệ vs tốt
@@ -56,8 +57,8 @@ Giao việc chung chung ("làm cho tôi một intro") thì AI trả về lựa c
 ## E. Năm lỗi AI hay mắc (dặn trước để phòng)
 | # | Lỗi | Cách phòng |
 |---|---|---|
-| 1 | **Lắc lư, nhấp nháy** không ngừng | Chuyển động phải **dừng đúng lúc**. Sau khi vào cảnh thì đứng yên, chỉ "thở" rất nhẹ (≤ ±2px) |
-| 2 | **Zoom chậm rì cả cảnh** cho có chuyển động | Không dùng zoom kéo dài cả cảnh làm chuyển động chính. Mỗi chuyển động phải có mục đích |
+| 1 | **Lắc lư, nhấp nháy** không ngừng | Chuyển động phải **dừng đúng lúc**. Từng vật vào xong thì đứng yên, chỉ "thở" rất nhẹ (≤ ±2px); cảnh sống tiếp nhờ đổi nhỏ có nghĩa |
+| 2 | **Zoom chậm rì cả cảnh** cho có chuyển động | Không dùng zoom kéo dài cả cảnh làm chuyển động chính, trừ ảnh tĩnh và cảnh nền quay thật. Mỗi chuyển động phải có mục đích |
 | 3 | **Chữ karaoke**: bê nguyên văn lời thoại lên màn hình | Chữ chỉ giữ từ khóa ≤ 5 từ. Phụ đề là lớp riêng, chỉ bật khi kênh cần |
 | 4 | **Icon chung chung** (bánh răng, quả địa cầu, bóng đèn) | Dùng hình cụ thể của nội dung: giao diện thật được vẽ lại, đồ vật cụ thể, số liệu thật |
 | 5 | **Quên màn hình điện thoại**: chữ nhỏ, xem trên điện thoại không đọc được | Thu nhỏ khung hình về cỡ điện thoại (~360px ngang) để kiểm tra. Chữ chính vẫn phải đọc được |

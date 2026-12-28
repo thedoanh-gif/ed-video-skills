@@ -14,9 +14,9 @@ Dựng 4–6 khung đại diện bằng chính các khung cảnh trong `blocks/`
 - Chạy **cổng QC** (`06-build.md` mục 7). Pilot phải qua cổng rồi mới gửi người dùng.
 - Render chất lượng `looks` (mặc định), ra `renders/pilot.mp4`.
 
-## 3. Loại cảnh và khung tương ứng
-Loại cảnh nào cũng ưu tiên dùng khung có sẵn:
-| Loại cảnh | Dùng khi | Bố cục |
+## 3. Khung dựng sẵn
+Tên dưới đây là **khung**, không phải 5 loại cảnh của `ed-video-illustrate`. Hầu hết là loại 5; `talking` là loại 1, `screen` là loại 4. Cảnh loại 5 ưu tiên dùng khung có sẵn:
+| Khung | Dùng khi | Bố cục |
 |---|---|---|
 | `title` | Mở video, mở chương | Tiêu đề lớn, nền giấy, một đường gạch vàng chạy ra |
 | `talking` | Người nói, ý cảm xúc | Face-cam tròn có viền nhịp tim, 1 dòng chữ khóa |

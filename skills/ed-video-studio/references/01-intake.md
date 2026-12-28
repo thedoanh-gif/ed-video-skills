@@ -30,14 +30,14 @@ Mục tiêu: trong **một lượt hỏi** (tối đa hai nếu là series mới
 4. **Màu sắc**: đi theo phong cách ở câu 2, không hỏi riêng. Chỉ hỏi khi người dùng muốn mã màu của riêng họ.
 5. **Nhạc nền & SFX** (`audio-sources.md` mục 2–3): A. AI tạo bằng code (mặc định, không lo bản quyền) / B. Tự tải từ nguồn miễn phí (Pixabay, YouTube Audio Library…) / C. Không nhạc. Chọn B thì nói rõ cần gửi file **trước pilot**; chưa có file ở pilot thì nhắc lại và đề xuất A. Nhạc luôn giữ một mức suốt video.
 6. **Logo** (chỉ hỏi một lần cho mỗi series): có file logo không? Cần PNG nền trong suốt hoặc SVG, lưu vào `03_series-kits/<series>/brand/logo.png`. Không có thì video không có logo, không tự lấy logo trên mạng.
-7. **Nhân vật dẫn chuyện**: mặc định **không dùng**. Chỉ dùng khi người dùng **tự đưa** nhân vật (PNG/SVG nền trong suốt, nên có 3–4 tư thế). Agent không tự vẽ hay lấy nhân vật trên mạng.
+7. **Nhân vật dẫn chuyện**: mặc định **không dùng**. Chỉ dùng khi người dùng **tự đưa** nhân vật (PNG/SVG nền trong suốt, nên có 3–4 tư thế). Agent không tự vẽ hay lấy nhân vật trên mạng. Câu này chỉ nói về người dẫn; nhân vật diễn tình huống theo `ed-video-illustrate/references/canh-2-nhan-vat.md`.
 
 **Lượt 2: nội dung và phát hành** (bỏ qua câu nào đã rõ)
 8. **Mục tiêu**: xem xong người xem phải *biết* gì / *làm* gì? (1 câu)
 9. **Người xem**: toàn bộ CBNV, quản lý, nhân viên mới, khối sản xuất…
 10. **Thời lượng**: mặc định ~5 phút. Video mạnh nhất khi chỉ có 1 thông điệp chính và tối đa 3–5 ý.
 11. **Kênh phát**: LMS (16:9, < 600 MB) / Teams, email / Zalo (9:16 hoặc 1:1) / màn hình sảnh
-12. **Nguồn hình**: ảnh người dùng gửi / icon và minh họa tự vẽ bằng SVG / logo. **Không lấy ảnh trên mạng** nếu không rõ bản quyền.
+12. **Bộ hình**: có icon hoặc hình minh họa thì chọn một bộ cho cả video, ED tự đánh giá và chọn ở bước storyboard; không cần hỏi, người dùng nói trước bộ hoặc kiểu mình thích thì ghi vào brief (`ed-video-illustrate/references/hinh-minh-hoa.md` mục 7). **Nguồn hình**: ảnh người dùng gửi / icon và minh họa lấy từ bộ hình đã chọn / logo. **Không lấy ảnh trên mạng** nếu không rõ bản quyền.
 
 Gợi ý: gom câu 2–7 thành **một tin nhắn** dạng chọn đáp án, kèm hai ảnh chọn và câu 8–9 nếu tài liệu chưa trả lời. Người dùng chỉ cần trả lời "P3, F4, C, D, A, có logo, không". Mã đã có trong yêu cầu (người dùng chép từ trang hướng dẫn) thì không hỏi lại. Series đã có kit thì chỉ hỏi những mục kit chưa chốt.
 

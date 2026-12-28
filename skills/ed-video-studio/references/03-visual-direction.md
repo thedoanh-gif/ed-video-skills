@@ -1,5 +1,7 @@
 # Bước 3: Khung hình chủ đạo (visual direction)
 
+> **Bản cũ, không còn trong quy trình.** Storyboard hiện làm theo skill `ed-video-illustrate` và `04-shot-list.md`. "Loại cảnh" ở đây là khung dựng sẵn, không phải 5 loại cảnh.
+
 Mục tiêu: trước khi làm chi tiết, người dùng **nhìn thấy** video sẽ trông thế nào qua 4–6 khung hình mẫu, và hiểu cách các cảnh chuyển động. Đây là "bản thiết kế" cho cả 5 phút.
 
 ## Đầu vào
