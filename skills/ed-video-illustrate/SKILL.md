@@ -58,6 +58,7 @@ Kịch bản đang ghi `title`, `point`, `list`, `data`... thì đó là **khung
 ## Luật chung cho mọi cảnh
 - **Đổi lớn khi đổi ý, đổi nhỏ trong cùng một ý.** Chưa hết ý thì chưa đổi loại cảnh, trừ khi có lý do ghi ra được.
 - **Mỗi lần đổi lớn giữ lại ít nhất hai** trong năm thứ: lời đang chạy, màu chủ đạo, một vật đang có, chỗ mắt đang nhìn, hướng chuyển động.
+- **Hình phải đẹp như bản sẽ phát**, không dừng ở mức đúng luật: xem lại ảnh từng cảnh, nâng cảnh còn đơn giản, sơ sài rồi mới gửi. Nâng bằng bố cục, ánh sáng, chi tiết của nội dung, không bằng cách thêm nhiều đồ.
 - **Mỗi lúc một điểm nhìn**, một chuyển động chính. Lời khó thì hình đơn giản.
 - **Đủ thời gian để xem:** mỗi thứ cần hiểu khoảng 1 giây; quá dày thì bớt, không thu nhỏ chữ (`references/nhip-va-man-moc.md` mục 6).
 - **Hiện nội dung thật:** câu thoại thật, số thật, giao diện thật. Không dùng icon chung chung để tượng trưng, không chép lời đọc lên hình.
