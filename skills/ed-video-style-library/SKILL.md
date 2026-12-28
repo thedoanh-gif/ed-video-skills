@@ -10,7 +10,7 @@ Biến "tôi muốn làm video giống thế này" thành **chuẩn viết ra đ
 **Dành cho người quản kit** (phòng Đào tạo), làm một lần khi lập chuẩn hoặc lập series mới. CBNV làm video hằng ngày không cần dùng skill này: họ chỉ cần chọn Series Kit có sẵn trong `ed-video-studio`.
 
 ## Đầu vào
-- Video mẫu trong `TH-Video/01_library/` (mỗi file ≤ khoảng 400 MB). Nên có transcript `.vtt/.srt` cùng tên (tải từ YouTube hoặc Teams). Không có thì tạo bằng `npx hyperframes transcribe` (xem ed-video-studio `references/voice-to-srt.md`).
+- Video mẫu trong `TH-Video/01_library/` (mỗi file ≤ khoảng 400 MB). Nên có transcript `.vtt/.srt` cùng tên (tải từ YouTube hoặc Teams). Không có thì tạo bằng `<hf> transcribe` (xem ed-video-studio `references/voice-to-srt.md`).
 - `STYLE-BIBLE.md` hiện tại (nếu có) để **cập nhật**, không viết lại từ đầu.
 
 ## Gọi Python (`<python>`)
