@@ -7,6 +7,10 @@ spec = { bg: "navy|light|cream|ink", acc: "gold|sky|mint|blush|pri", els: [ ph�
 ```
 Tọa độ theo khung 1920×1080, `x,y` là góc trên-trái (riêng `person`: giữa-chân; `ic`: tâm). `t` = giây vào (tính từ đầu cảnh), `out` = giây biến mất, `a` = kiểu vào: `pop|up|down|left|right|fade|zoom|slam`.
 
+**Icon `ic` là hình đơn giản vẽ bằng code:** không đặt cạnh hình của bộ minh họa, không dùng làm hình chính (`hinh-minh-hoa.md`).
+
+**Hai giới hạn cần nhớ:** `person` vẽ người bằng code, người dùng đã chê, **không dùng**; thay bằng ảnh minh họa có sẵn. `pop`, `slam` và `stamp` đang có độ nảy trong mã; dùng `fade|up|left|right`, hoặc đổi ease sang `power3.out` khi dựng.
+
 ## Phần tử (`k`)
 | k | Tham số chính | Ghi chú |
 |---|---|---|
@@ -22,7 +26,7 @@ Tọa độ theo khung 1920×1080, `x,y` là góc trên-trái (riêng `person`: 
 | `chat` | w, msgs=[{w:me/you,text,t,type}] | khung chat tự xếp, mỗi tin bật vào đúng `t` |
 | `ic` | n (ear, eye, bell, bellx, clock, heart, phone, phoneDown, laptop, cup, check, cross, doc, calendar, mic, door, bulb, target, gift, qm, star, share, note, lock, tableC, deskC), s, spin, close (gập laptop), open (mở cửa), still | icon có chuyển động riêng |
 | `chip` | text, mk x/v, c, size | viên thuốc ✓/✕ |
-| `stamp` | text, c, rot, size | dấu đóng nảy vào |
+| `stamp` | text, c, rot, size | dấu đóng (đang có độ nảy, xem giới hạn ở trên) |
 | `ring` `strike` `under` | x,y,w,h,c | vẽ nét khoanh, gạch bỏ, gạch chân |
 | `arrow` | x1,y1,x2,y2,cv (độ cong), c | mũi tên vẽ nét |
 | `cursor` | x1,y1,x2,y2 | con trỏ di chuyển và bấm |
