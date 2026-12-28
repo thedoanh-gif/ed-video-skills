@@ -5,7 +5,7 @@ description: 'Làm video motion graphic chuẩn TH trên HyperFrames từ input 
 
 # ED_Video Studio
 
-Skill điều phối (v1.9). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 4 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
+Skill điều phối (v2.0). Mục tiêu: người dùng chỉ cần đưa input và duyệt ở 4 điểm, còn lại agent làm, đồng thời mỗi video **giống các tập khác trong cùng series** về hình, nhịp và giọng.
 
 ## Khi bắt đầu: người dùng chọn phong cách và font
 Áp dụng cho mọi video **chưa có Series Kit đã chốt**. Làm trước khi viết brief và kịch bản.
@@ -69,7 +69,7 @@ Mỗi bước ghi kết quả thành file trong thư mục dự án, và cập n
 | 0 | Kiểm tra môi trường | `scripts/doctor.py` | (in ra màn hình) | — |
 | 1 | Hỏi một lượt, viết brief | `references/01-intake.md` | `brief.md`, `PROGRESS.md` | — (duyệt chung ở bước 2) |
 | 2 | Kịch bản, brief 5 dòng đặt ở đầu | gọi skill `ed-video-script` | `script.md`, `script-voice.txt`, `script-display.txt` | **[DUYỆT 1: brief + kịch bản]** |
-| 3 | **Storyboard**: shot list (mốc giây ước lượng theo tốc độ đọc) + ảnh từng cảnh, gộp thành một trang `storyboard.html` đầy đủ để xem | `references/04-shot-list.md` | `shot-list.md`, `storyboard/*.png`, **`storyboard.html`** | **[DUYỆT 2: xem storyboard]** |
+| 3 | **Storyboard**: shot list (mốc giây ước lượng theo tốc độ đọc) + ảnh từng cảnh, gộp thành một trang `storyboard.html` đầy đủ để xem | gọi skill `ed-video-illustrate` (thiết kế cảnh), rồi `references/04-shot-list.md` (ghi và gửi duyệt) | `shot-list.md`, `storyboard/*.png`, **`storyboard.html`** | **[DUYỆT 2: xem storyboard]** |
 | 4 | Giọng đọc → mốc từng từ, rồi căn lại mốc giây trong `shot-list.md` theo giọng thật | `references/voice-to-srt.md`, `references/04-shot-list.md` mục 6 | `audio/chXX.mp3`, `audio/*.words.json`, `shot-list.md` (mốc thật) | — |
 | 5 | Pilot: dựng thật chương 1 (hoặc 30 giây đầu) | `references/05-pilot.md` | `renders/pilot.mp4` + `styleframes/*.png` | **[DUYỆT 3: hình + nhịp]** |
 | 6 | Dựng các chương còn lại, qua cổng QC | `references/06-build.md`, `references/motion-rules.md`, `references/quality-standards.md` | `hf/`, `renders/chXX.mp4`, `build-log.md` | — |
@@ -86,7 +86,9 @@ Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123
 
 **Thứ tự vàng: duyệt storyboard trước, tạo giọng sau, dựng theo giọng thật.** Storyboard (bước 3) dùng mốc giây ước lượng theo tốc độ đọc trong Series Kit (mặc định 180 từ/phút), đánh dấu `ƯỚC LƯỢNG`. Chỉ khi storyboard đã duyệt mới tạo hoặc lấy giọng đọc (bước 4): sửa lời, thêm bớt cảnh ở storyboard không phải tạo lại giọng (ElevenLabs tốn credit). Có giọng rồi thì căn lại mọi mốc theo giọng thật; **không dựng pilot hay render thật khi mốc còn là ước lượng**. Riêng video có giọng sẵn trong file quay (người thật nói trước camera) thì lấy mốc thật ngay từ bước 3.
 
-**Dựng từ khung cảnh có sẵn, không viết từ trang trắng.** Series Kit có thư mục `blocks/` (7 khung: title-card, big-number, three-points, compare, process-steps, key-message, cta-outro). Mỗi cảnh trong shot list chọn một khung rồi điền nội dung và mốc giây. Chỉ viết cảnh mới khi không khung nào phù hợp, và ghi rõ đó là loại cảnh mới (có thể đưa vào kit sau khi được duyệt).
+**Tiêu chuẩn theo từng cảnh.** Mỗi cảnh thuộc một trong 5 loại (người nói, nhân vật tương tác, bối cảnh, màn hình và tài liệu, đồ họa giải thích) và một cách thể hiện (quay thật, 2D, 3D). Một video thường kết hợp nhiều loại. Tiêu chuẩn từng loại, nhịp, màn mốc, chuyển cảnh, video dọc: skill `ed-video-illustrate`.
+
+**Cảnh đồ họa: dựng từ khung có sẵn, không viết từ trang trắng.** Series Kit có thư mục `blocks/` (7 khung: title-card, big-number, three-points, compare, process-steps, key-message, cta-outro). Cảnh đồ họa nào hợp khung thì chọn khung rồi điền nội dung và mốc giây. Chỉ viết cảnh mới khi không khung nào phù hợp, và ghi rõ đó là loại cảnh mới (có thể đưa vào kit sau khi được duyệt).
 
 ### Nguyên tắc khi đi qua các bước
 - **Không nhảy bước.** Không làm storyboard khi kịch bản chưa duyệt, không tạo giọng khi storyboard chưa duyệt, không dựng pilot khi chưa có giọng thật và mốc chưa căn lại, không dựng các chương còn lại khi pilot chưa duyệt. Sửa ở bước sớm rẻ hơn rất nhiều.
@@ -104,8 +106,8 @@ Thư mục dự án: `04_projects/yymmdd_ten-video-khong-dau/`, ví dụ `261123
 ## Video người thật + minh họa (file quay có người nói)
 Chuẩn đã được duyệt ở bản 1.6, chi tiết trong `ed-video-illustrate/references/nguoi-that-va-minh-hoa.md`:
 - **Cắt đoạn thừa bằng `scripts/snap_cuts.py`**: dời điểm cắt vào khoảng lặng thật rồi kiểm lại bằng nhận dạng giọng (`--verify`). Không cắt theo mốc từ của nhận dạng giọng (lệch 0,2–0,4 giây, hay cắt vào giữa từ). Câu nói liền không có chỗ lặng thì giữ cả câu.
-- **Xen kẽ 3 kiểu khung** theo đoạn lớn: người toàn khung (thẻ nhỏ hai bên) · người một bên (khung bo góc ~688×752, đổi bên) + hình một bên · minh họa toàn khung với bản đồ hành trình ở chân khung. Đổi kiểu bằng cách co giãn khung người, không cắt cứng.
-- **Hình**: một bộ Icons8 duy nhất (mặc định Notion Line Art); thẻ, nhãn, lịch, sơ đồ vẽ bằng HTML/SVG cùng nét.
+- **Xen kẽ 3 kiểu khung** theo đoạn lớn: người toàn khung (thẻ nhỏ hai bên) · người một bên (khung bo góc ~688×752, đổi bên) + hình một bên · minh họa toàn khung với bản đồ hành trình ở chân khung. Đổi kiểu bằng cách co giãn khung người, không cắt cứng. Ba cách biểu diễn lời người nói (chèn cùng khung, màn riêng, nhân vật diễn lại): `ed-video-illustrate/references/canh-1-nguoi-noi.md`.
+- **Hình**: một bộ Icons8 duy nhất, mặc định bản miễn phí, ED tự đánh giá và chọn theo tiêu chuẩn trong `ed-video-illustrate/references/hinh-minh-hoa.md`; thẻ, nhãn, lịch, sơ đồ vẽ bằng HTML/SVG cùng nét.
 - **Mã mẫu**: `assets/engines/nguoi-that-v3/` (đọc README trong đó).
 - Dựng thử 40–45 giây có đủ 3 kiểu khung rồi mới làm cả video; gửi bản xem đã nén + SRT + ghi chú mục lục theo phút:giây.
 
@@ -132,7 +134,7 @@ Khi người dùng chỉ cần phụ đề, ví dụ "chuyển file ghi âm này
 
 ## Giới hạn cần nói rõ với người dùng
 - TTS có sẵn của HyperFrames **không có tiếng Việt**. Giọng tiếng Việt lấy từ file quay, file ghi âm, ElevenLabs, hoặc giọng AI qua `tts_vi.py` (edge-tts cần internet; giọng AI dùng tốt cho video nội bộ).
-- Nhân vật dẫn chuyện chỉ dùng khi người dùng tự cung cấp.
+- Nhân vật **dẫn chuyện** (linh vật) chỉ dùng khi người dùng tự cung cấp. Nhân vật trong cảnh loại 2 thì dùng bộ minh họa có sẵn hoặc dựng 3D, không vẽ 2D bằng code.
 - Video ghép cảnh thực tế chỉ dùng cảnh của công ty hoặc được phép dùng; cảnh có người nói không ghép được với lời mới (khẩu hình lệch).
 - Một video 5 phút **render theo chương**. Sửa chương nào chỉ render lại chương đó.
 - Logo: kit không kèm logo. Người dùng gửi file logo (PNG nền trong suốt hoặc SVG) một lần, lưu vào `03_series-kits/<series>/brand/`.
