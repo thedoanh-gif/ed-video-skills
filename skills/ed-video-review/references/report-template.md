@@ -2,7 +2,7 @@
 
 **Kết luận:** PHÁT ĐƯỢC (Phải sửa = 0) | SỬA RỒI PHÁT | CẦN LÀM LẠI PHẦN …
 **Số mục Phải sửa:** N
-**Điểm tham khảo:** NN/100 (Chất lượng xx/40 · Series Kit xx/20 · Kỹ thuật xx/15 · Khán giả xx/25)
+**Điểm tham khảo:** NN/100 (Nền hình ảnh xx/20 · Series Kit xx/20 · Kỹ thuật xx/15 · Khán giả xx/20 · Từng cảnh, nhịp, chuyển cảnh xx/25)
 
 ## Phải sửa
 | # | Mốc | Vấn đề | Cách sửa (đo được) | Chương cần render lại |
@@ -20,6 +20,11 @@
 - **<Persona 1>:** …
 - **<Persona 2>:** …
 - Điểm dễ bỏ dở nhất: mm:ss, lý do …
+
+## Từng cảnh
+| Mã | Loại · thể hiện | Câu bắt buộc | Câu chưa đạt | Mốc |
+|---|---|---|---|---|
+| c01-s02 | 1 · quay thật | Đạt | 3 | 00:06 |
 
 ## Bảng chấm chi tiết
 | Tiêu chí | Kết quả | Bằng chứng (mốc / ảnh) |
